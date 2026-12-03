@@ -2,6 +2,7 @@
 // 全ページ共通の土台。head・ヘッダー・フッターをここで面倒を見る。
 import { Font } from "astro:assets";
 import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -51,12 +52,6 @@ const documentTitle = isTopPage ? title : `${title} — Design System Dashi`;
       <slot />
       <slot name="toc" />
     </main>
-    <footer class="ds-footer">
-      <p>Design System Dashi — 全国もちもちうどん連盟</p>
-      <p>
-        <a href="/introduction/policy">運営理念</a>
-        <a href="https://github.com/nfmmu/udon-design-system">GitHub</a>
-      </p>
-    </footer>
+    <Footer />
   </body>
 </html>

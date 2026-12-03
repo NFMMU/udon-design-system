@@ -732,8 +732,6 @@
   /* フッター（サイトマップ） */
   .ds-footer {
     border-top: 1px solid var(--udon-line);
-    background-color: var(--udon-panel);
-    color: var(--udon-muted);
     font-size: 0.875rem;
   }
 
@@ -772,6 +770,16 @@
     font-weight: 700;
   }
 
+  .ds-footer-heading a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ds-footer-heading a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
   .ds-footer-group ul {
     margin: 0;
     padding: 0;
@@ -785,7 +793,9 @@
     text-decoration: none;
   }
 
-  .ds-footer-group a:hover {
+  .ds-footer-group a:hover,
+  .ds-footer-name a:hover,
+  .ds-footer-org a:hover {
     color: var(--udon-text);
     text-decoration: underline;
     text-underline-offset: 0.15em;
