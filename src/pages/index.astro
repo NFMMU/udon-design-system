@@ -1,0 +1,97 @@
+---
+// トップページ。本文は index.mdx に書き、ここでは見せ方（ヒーローとナビゲーション）を担う。
+import { getCollection, getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const entry = await getEntry("docs", "index");
+if (!entry) {
+  throw new Error("src/content/docs/index.mdx が見つかりません。");
+}
+
+const { Content } = await render(entry);
+
+// コンポーネントの子カードは本文から自動で作る（id の昇順）。
+const componentLinks = (
+  await getCollection("docs", (item) => item.id.startsWith("components/"))
+)
+  .sort((a, b) => a.id.localeCompare(b.id, "ja"))
+  .map((item) => ({ title: item.data.title, href: `/${item.id}` }));
+
+// ヒーローの下に並べるセクション。各セクションは「見出し・説明・もっと詳しく」と
+// 子カードを持ち、子カードの画像は仮のプレースホルダ（CSS で描く）。
+// セクションや子カードを増やしたら 1 行ずつ足していく。
+const sections = [
+  {
+    title: "はじめに",
+    description: "このサイトの目的と、何から読むかをまとめました。",
+    href: "/introduction",
+    links: [
+      { title: "運営理念", href: "/introduction/policy" },
+      { title: "導入", href: "/introduction/getting-started" },
+      { title: "コンテンツ構成", href: "/introduction/contents" },
+    ],
+  },
+  {
+    title: "基本要素",
+    description: "色・書体・アイコンの土台となるルールです。",
+    href: "/foundations/color",
+    links: [
+      { title: "色", href: "/foundations/color" },
+      { title: "タイポグラフィ", href: "/foundations/typography" },
+      { title: "アイコン", href: "/foundations/icons" },
+    ],
+  },
+  {
+    title: "リソース",
+    description: "CSS 変数と Tailwind プリセットの一覧です。",
+    href: "/tokens",
+    links: [{ title: "デザイントークン", href: "/tokens" }],
+  },
+  {
+    title: "コンポーネント",
+    description: `${componentLinks.length} 種類の部品とその使いどころです。`,
+    // コンポーネントの一覧ページはまだ無いため、代表として Button へ繋ぐ。
+    href: "/components/button",
+    links: componentLinks,
+  },
+];
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  wide
+>
+  <section class="hero">
+    <div class="hero-inner" data-pagefind-body>
+      <span hidden data-pagefind-meta="title">{entry.data.title}</span>
+      <Content />
+    </div>
+  </section>
+
+  <div class="ds-cards-section">
+    {
+      sections.map((section) => (
+        <section class="ds-nav-section">
+          <div class="ds-nav-section-head">
+            <h2>{section.title}</h2>
+            <p>{section.description}</p>
+            <a class="ds-nav-more" href={section.href}>
+              もっと詳しく
+            </a>
+          </div>
+          <ul class="ds-nav-links">
+            {section.links.map((link) => (
+              <li>
+                <a class="ds-nav-card" href={link.href}>
+                  <span class="ds-nav-card-media" aria-hidden="true" />
+                  <span class="ds-nav-card-title">{link.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

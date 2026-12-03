@@ -1,0 +1,62 @@
+---
+// 全ページ共通の土台。head・ヘッダー・フッターをここで面倒を見る。
+import { Font } from "astro:assets";
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  // トップページのように、本文を広く取るページで使う。
+  wide?: boolean;
+  // サイドバーを置くページ（LP 以外）で使う。
+  sidebar?: boolean;
+}
+
+const {
+  title = "Design System Dashi",
+  description = "全国もちもちうどん連盟のすべてのサービスで使う共通の作法。",
+  wide = false,
+  sidebar = false,
+} = Astro.props;
+
+const isTopPage = Astro.url.pathname === "/";
+const documentTitle = isTopPage ? title : `${title} — Design System Dashi`;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <Font cssVariable="--font-zen-kaku" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-noto-sans-jp" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-m-plus-1-code" preload={[{ subset: "latin" }]} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="ds-skip-link" href="#main">本文へ進む</a>
+    <Header />
+    <main
+      id="main"
+      class:list={[
+        "ds-main",
+        { "ds-main-wide": wide, "ds-main-sidebar": sidebar },
+      ]}
+    >
+      <slot name="sidebar" />
+      <slot />
+      <slot name="toc" />
+    </main>
+    <footer class="ds-footer">
+      <p>Design System Dashi — 全国もちもちうどん連盟</p>
+      <p>
+        <a href="/introduction/policy">運営理念</a>
+        <a href="https://github.com/nfmmu/udon-design-system">GitHub</a>
+      </p>
+    </footer>
+  </body>
+</html>

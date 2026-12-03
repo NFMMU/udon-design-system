@@ -1,0 +1,33 @@
+---
+// ドキュメント本文。src/content/docs のファイルパスがそのまま URL になる。
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Toc from "../components/Toc.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("docs", (entry) => entry.id !== "index");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  sidebar
+>
+  <Sidebar slot="sidebar" currentId={entry.id} />
+  <div class="ds-article">
+    <article class="md-content" data-pagefind-body>
+      <h1 data-pagefind-meta="title">{entry.data.title}</h1>
+      <Content />
+    </article>
+  </div>
+  <Toc slot="toc" headings={headings} />
+</BaseLayout>

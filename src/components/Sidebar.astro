@@ -1,0 +1,112 @@
+---
+// ドキュメントページ用のサイドバー。LP 以外のページで使う。
+// いま表示しているページが属するトピックだけを並べる。
+import { getCollection } from "astro:content";
+
+interface Props {
+  // いま表示しているページの id（例: "foundations/color"）。
+  currentId: string;
+}
+
+const { currentId } = Astro.props;
+
+// 並べる順と、トピックの名前。key は content/docs のディレクトリ名。
+const GROUPS = [
+  { key: "introduction", label: "はじめに" },
+  { key: "principle", label: "基本原則" },
+  { key: "foundations", label: "基本要素" },
+  { key: "tokens", label: "リソース" },
+  { key: "components", label: "コンポーネント" },
+];
+
+const inGroup = (id: string, key: string) =>
+  key === "tokens" ? id === "tokens" : id === key || id.startsWith(`${key}/`);
+
+const entries = await getCollection("docs", (entry) => entry.id !== "index");
+
+// いまのページが属するトピックだけを対象にする。
+const group = GROUPS.find((candidate) => inGroup(currentId, candidate.key));
+
+const items = group
+  ? entries
+      .filter((entry) => inGroup(entry.id, group.key))
+      .sort((a, b) => a.id.localeCompare(b.id, "ja"))
+  : [];
+
+// トピックの入口（例: id が "introduction" のもの）は見出しのリンクにする。
+const index = items.find((entry) => entry.id === group?.key);
+const links = items
+  .filter((entry) => entry !== index)
+  .map((entry) => ({
+    id: entry.id,
+    title: entry.data.title,
+    href: `/${entry.id}`,
+  }));
+---
+
+<nav class="ds-sidebar" aria-label="サイト内">
+  {group && (
+    <div class="ds-sidebar-group">
+      <h2 class="ds-sidebar-heading">
+        {index ? (
+          <a
+            href={`/${index.id}`}
+            aria-current={index.id === currentId ? "page" : undefined}
+          >
+            {group.label}
+          </a>
+        ) : (
+          group.label
+        )}
+      </h2>
+      {links.length > 0 && (
+        <ul class="ds-sidebar-items">
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.id === currentId ? "page" : undefined}
+              >
+                {link.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )}
+</nav>
+
+<details class="ds-sidebar-sp">
+  <summary>サイト内</summary>
+  {group && (
+    <div class="ds-sidebar-group">
+      <h2 class="ds-sidebar-heading">
+        {index ? (
+          <a
+            href={`/${index.id}`}
+            aria-current={index.id === currentId ? "page" : undefined}
+          >
+            {group.label}
+          </a>
+        ) : (
+          group.label
+        )}
+      </h2>
+      {links.length > 0 && (
+        <ul class="ds-sidebar-items">
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.id === currentId ? "page" : undefined}
+              >
+                {link.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )}
+</details>

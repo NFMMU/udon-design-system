@@ -1,0 +1,55 @@
+---
+// SmartHR Design System 風の横並びヘッダー。
+// 左にサイト名、右にトピックのナビゲーションと検索を置く。
+import Search from "./Search.astro";
+
+const topics = [
+  { label: "はじめに", link: "/introduction", match: "/introduction" },
+  { label: "基本原則", link: "/principle", match: "/principle" },
+  { label: "基本要素", link: "/foundations/color", match: "/foundations" },
+  {
+    label: "アクセシビリティ",
+    link: "/accessibility",
+    match: "/accessibility",
+  },
+  {
+    label: "サービスデザイン",
+    link: "/service_design",
+    match: "/service_design",
+  },
+  {
+    label: "ブランドコミュニケーション",
+    link: "/brand_communication",
+    match: "/brand_communication",
+  },
+];
+
+const { pathname } = Astro.url;
+const isCurrent = (match: string) =>
+  pathname === match || pathname.startsWith(`${match}/`);
+---
+
+<header class="ds-header">
+  <div class="ds-header-inner">
+    <a class="ds-header-title" href="/">
+      <span>Design System Dashi</span>
+    </a>
+    <div class="ds-header-end">
+      <nav class="ds-header-nav" aria-label="トピック">
+        <ul>
+          {topics.map((topic) => (
+            <li>
+              <a
+                href={topic.link}
+                aria-current={isCurrent(topic.match) ? "page" : undefined}
+              >
+                {topic.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <Search />
+    </div>
+  </div>
+</header>

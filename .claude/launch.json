@@ -5,6 +5,12 @@
 			"name": "live",
 			"url": "https://design.udonya.moe",
 			"port": 443
+		},
+		{
+			"name": "preview",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": ["run", "preview"],
+			"port": 4321
 		}
 	]
 }

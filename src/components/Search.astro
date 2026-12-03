@@ -1,0 +1,154 @@
+---
+// Pagefind による検索。
+// インデックスはビルド後に `pagefind --site dist` が生成するため、
+// 開発サーバー（astro dev）では検索を利用できない。
+---
+
+<button class="ds-search" type="button" data-search-open>
+  <svg
+    class="ds-search-icon"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle cx="11" cy="11" r="7" />
+    <path d="M16.5 16.5 L21 21" />
+  </svg>
+  <span class="ds-search-text">さがす</span>
+</button>
+
+<dialog class="ds-search-dialog" data-search-dialog aria-label="検索">
+  <div class="ds-search-head">
+    <input
+      class="ds-search-input"
+      type="search"
+      placeholder="ページを検索"
+      autocomplete="off"
+      data-search-input
+    />
+    <button class="ds-search-close" type="button" data-search-close>閉じる</button>
+  </div>
+  <p class="ds-search-status" data-search-status></p>
+  <ul class="ds-search-results" data-search-results></ul>
+</dialog>
+
+<script>
+  type PagefindEntry = {
+    url: string;
+    excerpt: string;
+    meta?: Record<string, string>;
+  };
+
+  type Pagefind = {
+    init: () => Promise<void>;
+    search: (
+      query: string,
+    ) => Promise<{ results: { data: () => Promise<PagefindEntry> }[] }>;
+  };
+
+  const openButton = document.querySelector<HTMLButtonElement>("[data-search-open]");
+  const dialog = document.querySelector<HTMLDialogElement>("[data-search-dialog]");
+  const input = document.querySelector<HTMLInputElement>("[data-search-input]");
+  const status = document.querySelector<HTMLElement>("[data-search-status]");
+  const results = document.querySelector<HTMLUListElement>("[data-search-results]");
+  const closeButton = document.querySelector<HTMLButtonElement>("[data-search-close]");
+
+  if (openButton && dialog && input && status && results && closeButton) {
+    let pagefindPromise: Promise<Pagefind> | undefined;
+
+    const loadPagefind = async (): Promise<Pagefind> => {
+      if (!pagefindPromise) {
+        pagefindPromise = (async () => {
+          // ビルド成果物に生成される ES モジュールを実行時に読み込む。
+          const url = "/pagefind/pagefind.js";
+          const module = (await import(/* @vite-ignore */ url)) as Pagefind;
+          await module.init();
+          return module;
+        })().catch((error: unknown) => {
+          // 失敗を保持すると再試行できなくなるため、次回に備えて破棄する。
+          pagefindPromise = undefined;
+          throw error;
+        });
+      }
+      return pagefindPromise;
+    };
+
+    const renderResults = (entries: PagefindEntry[]) => {
+      results.replaceChildren();
+      for (const entry of entries) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = entry.url;
+
+        const title = document.createElement("span");
+        title.className = "ds-search-result-title";
+        title.textContent = entry.meta?.title ?? entry.url;
+
+        const excerpt = document.createElement("span");
+        excerpt.className = "ds-search-result-excerpt";
+        // Pagefind が本文から作った抜粋（<mark> を含む）をそのまま描画する。
+        excerpt.innerHTML = entry.excerpt;
+
+        link.append(title, excerpt);
+        item.append(link);
+        results.append(item);
+      }
+    };
+
+    const runSearch = async () => {
+      const query = input.value.trim();
+      if (!query) {
+        status.textContent = "";
+        results.replaceChildren();
+        return;
+      }
+
+      status.textContent = "検索中…";
+      try {
+        const pagefind = await loadPagefind();
+        const { results: hits } = await pagefind.search(query);
+        const entries = await Promise.all(hits.map((hit) => hit.data()));
+        renderResults(entries);
+        status.textContent =
+          entries.length === 0 ? "一致するページがありません。" : `${entries.length}件`;
+      } catch {
+        status.textContent = "検索を利用できません（インデックスがありません）。";
+        results.replaceChildren();
+      }
+    };
+
+    const open = () => {
+      dialog.showModal();
+      input.focus();
+      void runSearch();
+    };
+
+    const close = () => dialog.close();
+
+    openButton.addEventListener("click", open);
+    closeButton.addEventListener("click", close);
+
+    // ダイアログの外側（背景）をクリックしたら閉じる。
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) close();
+    });
+
+    dialog.addEventListener("close", () => {
+      input.value = "";
+      status.textContent = "";
+      results.replaceChildren();
+    });
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => void runSearch(), 200);
+    });
+  }
+</script>

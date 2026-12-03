@@ -1,0 +1,35 @@
+---
+// ページ内目次。右サイドバーに置く。
+// 見出しは render() が返す headings から作る。
+interface Heading {
+	depth: number;
+	slug: string;
+	text: string;
+}
+
+interface Props {
+	headings: Heading[];
+}
+
+const { headings } = Astro.props;
+
+// h2 と h3 だけを目次に入れる。
+const items = headings.filter(
+	(heading) => heading.depth === 2 || heading.depth === 3,
+);
+---
+
+<nav class="ds-toc" aria-label="ページ内目次">
+	<h2 class="ds-toc-heading">ページ内目次</h2>
+	{
+		items.length > 0 && (
+			<ul>
+				{items.map((item) => (
+					<li class:list={[{ "ds-toc-depth3": item.depth === 3 }]}>
+						<a href={`#${item.slug}`}>{item.text}</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</nav>
