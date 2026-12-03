@@ -8,6 +8,8 @@ const docs = defineCollection({
 		description: z.string().optional(),
 		// ヘッダーのトピックナビに紐づける名前（introduction / foundations / resources）。
 		topic: z.string().optional(),
+		// サイドバーやサイトマップでの並び順。小さいほど先頭。無いものは後ろ。
+		index: z.number().optional(),
 	}),
 });
 

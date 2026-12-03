@@ -28,16 +28,26 @@ const entries = await getCollection("docs", (entry) => entry.id !== "index");
 // いまのページが属するトピックだけを対象にする。
 const group = GROUPS.find((candidate) => inGroup(currentId, candidate.key));
 
+// index メタデータの昇順で並べる。index が無いものは後ろに回す。
+const byIndex = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
+  const aIndex = a.data.index;
+  const bIndex = b.data.index;
+  if (aIndex != null && bIndex != null) {
+    return aIndex - bIndex || a.id.localeCompare(b.id, "ja");
+  }
+  if (aIndex != null) return -1;
+  if (bIndex != null) return 1;
+  return a.id.localeCompare(b.id, "ja");
+};
+
 const items = group
-  ? entries
-      .filter((entry) => inGroup(entry.id, group.key))
-      .sort((a, b) => a.id.localeCompare(b.id, "ja"))
+  ? entries.filter((entry) => inGroup(entry.id, group.key)).sort(byIndex)
   : [];
 
 // トピックの入口（例: id が "introduction" のもの）は見出しのリンクにする。
-const index = items.find((entry) => entry.id === group?.key);
+const indexEntry = items.find((entry) => entry.id === group?.key);
 const links = items
-  .filter((entry) => entry !== index)
+  .filter((entry) => entry !== indexEntry)
   .map((entry) => ({
     id: entry.id,
     title: entry.data.title,
@@ -49,10 +59,10 @@ const links = items
   {group && (
     <div class="ds-sidebar-group">
       <h2 class="ds-sidebar-heading">
-        {index ? (
+        {indexEntry ? (
           <a
-            href={`/${index.id}`}
-            aria-current={index.id === currentId ? "page" : undefined}
+            href={`/${indexEntry.id}`}
+            aria-current={indexEntry.id === currentId ? "page" : undefined}
           >
             {group.label}
           </a>
@@ -83,10 +93,10 @@ const links = items
   {group && (
     <div class="ds-sidebar-group">
       <h2 class="ds-sidebar-heading">
-        {index ? (
+        {indexEntry ? (
           <a
-            href={`/${index.id}`}
-            aria-current={index.id === currentId ? "page" : undefined}
+            href={`/${indexEntry.id}`}
+            aria-current={indexEntry.id === currentId ? "page" : undefined}
           >
             {group.label}
           </a>
