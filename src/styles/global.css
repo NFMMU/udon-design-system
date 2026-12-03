@@ -358,6 +358,7 @@
     padding: 0.25rem 0.5rem;
     border-radius: var(--udon-radius-sm);
     color: var(--udon-text);
+    font-weight: var(--udon-font-weight-bold);
     font-size: 0.9375rem;
     text-decoration: none;
   }
@@ -728,26 +729,119 @@
     color: var(--udon-text);
   }
 
-  /* フッター */
+  /* フッター（サイトマップ） */
   .ds-footer {
     border-top: 1px solid var(--udon-line);
-    padding: 2rem 1.5rem;
+    background-color: var(--udon-panel);
     color: var(--udon-muted);
-    font-size: 0.8125rem;
-    text-align: center;
+    font-size: 0.875rem;
   }
 
-  .ds-footer p {
-    margin: 0.25rem 0;
+  .ds-footer-inner {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2rem;
+    max-width: 81rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 2rem;
   }
 
-  .ds-footer a {
-    color: var(--udon-muted);
-    margin: 0 0.5rem;
-  }
-
-  .ds-footer a:hover {
+  .ds-footer-name {
+    margin: 0 0 0.25rem;
     color: var(--udon-text);
+    font-family: var(--udon-font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .ds-footer-org {
+    margin: 0;
+  }
+
+  .ds-footer-sitemap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 2rem;
+  }
+
+  .ds-footer-heading {
+    margin: 0 0 0.5rem;
+    color: var(--udon-text);
+    font-family: var(--udon-font-heading);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .ds-footer-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-footer-group a {
+    display: block;
+    padding: 0.125rem 0;
+    color: var(--udon-muted);
+    text-decoration: none;
+  }
+
+  .ds-footer-group a:hover {
+    color: var(--udon-text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ds-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    max-width: 81rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border-top: 1px solid var(--udon-line);
+  }
+
+  .ds-footer-bottom p {
+    margin: 0;
+  }
+
+  .ds-footer-bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-footer-bottom a {
+    color: var(--udon-muted);
+    text-decoration: none;
+  }
+
+  .ds-footer-bottom a:hover {
+    color: var(--udon-text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  /* 狭い幅では、ブランド名とサイトマップを縦に積む。 */
+  @media (max-width: 63.99rem) {
+    .ds-footer-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      padding: 2rem 1.5rem 1.5rem;
+    }
+
+    .ds-footer-sitemap {
+      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+      gap: 1.5rem;
+    }
+
+    .ds-footer-bottom {
+      padding: 1.25rem 1.5rem;
+    }
   }
 
   @media (max-width: 49.99rem) {
@@ -765,6 +859,10 @@
 
     .hero h1 {
       font-size: 1.75rem;
+    }
+
+    .ds-footer-sitemap {
+      grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
     }
   }
 
