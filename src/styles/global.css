@@ -368,7 +368,6 @@
 
   .ds-sidebar-items a[aria-current="page"] {
     background-color: var(--udon-secondary);
-    color: var(--udon-primary);
     font-weight: var(--udon-font-weight-bold);
   }
 
