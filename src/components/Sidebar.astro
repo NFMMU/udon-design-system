@@ -1,10 +1,11 @@
 ---
 // ドキュメントページ用のサイドバー。LP 以外のページで使う。
-// いま表示しているページが属するトピックだけを並べる。
+// いま表示しているページが属するトピックだけを、ディレクトリ構造のままネストして並べる。
 import { getCollection } from "astro:content";
+import SidebarNode from "./SidebarNode.astro";
 
 interface Props {
-  // いま表示しているページの id（例: "foundations/color"）。
+  // いま表示しているページの id（例: "product_design/usability/checklist"）。
   currentId: string;
 }
 
@@ -16,22 +17,16 @@ const GROUPS = [
   { key: "principle", label: "基本原則" },
   { key: "foundations", label: "基本要素" },
   { key: "accessibility", label: "アクセシビリティ" },
-  { key: "service_design", label: "サービスデザイン" },
+  { key: "product_design", label: "プロダクトデザイン" },
   { key: "components", label: "コンポーネント" },
 ];
 
-const inGroup = (id: string, key: string) =>
-  key === "tokens" ? id === "tokens" : id === key || id.startsWith(`${key}/`);
-
 const entries = await getCollection("docs", (entry) => entry.id !== "index");
 
-// いまのページが属するトピックだけを対象にする。
-const group = GROUPS.find((candidate) => inGroup(currentId, candidate.key));
-
 // index メタデータの昇順で並べる。index が無いものは後ろに回す。
-const byIndex = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
-  const aIndex = a.data.index;
-  const bIndex = b.data.index;
+const byIndex = (a: { index?: number; id: string }, b: { index?: number; id: string }) => {
+  const aIndex = a.index;
+  const bIndex = b.index;
   if (aIndex != null && bIndex != null) {
     return aIndex - bIndex || a.id.localeCompare(b.id, "ja");
   }
@@ -40,29 +35,63 @@ const byIndex = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
   return a.id.localeCompare(b.id, "ja");
 };
 
-const items = group
-  ? entries.filter((entry) => inGroup(entry.id, group.key)).sort(byIndex)
-  : [];
+// id のディレクトリ構造から木を作る。
+const nodes = new Map<string, {
+  id: string;
+  title: string;
+  href: string;
+  index?: number;
+  children: { id: string; title: string; href: string; index?: number; children: unknown[] }[];
+}>();
 
-// トピックの入口（例: id が "introduction" のもの）は見出しのリンクにする。
-const indexEntry = items.find((entry) => entry.id === group?.key);
-const links = items
-  .filter((entry) => entry !== indexEntry)
-  .map((entry) => ({
+for (const entry of entries) {
+  nodes.set(entry.id, {
     id: entry.id,
     title: entry.data.title,
     href: `/${entry.id}`,
-  }));
+    index: entry.data.index,
+    children: [],
+  });
+}
+
+const roots: { id: string; title: string; href: string; index?: number; children: any[] }[] = [];
+
+for (const node of nodes.values()) {
+  const parts = node.id.split("/");
+  const parent = parts.length > 1 ? nodes.get(parts.slice(0, -1).join("/")) : undefined;
+  if (parent) {
+    parent.children.push(node);
+  } else {
+    roots.push(node);
+  }
+}
+
+// 各階層を index 順に並べる。
+const sortTree = (list: { index?: number; id: string; children: any[] }[]) => {
+  list.sort(byIndex);
+  for (const node of list) {
+    sortTree(node.children);
+  }
+};
+sortTree(roots);
+
+// いまのページが属するトピック（先頭のディレクトリ）だけを対象にする。
+const groupKey = currentId.split("/")[0];
+const group = GROUPS.find((candidate) => candidate.key === groupKey);
+const rootNode = nodes.get(groupKey);
+const topNodes = rootNode
+  ? rootNode.children
+  : roots.filter((node) => node.id.split("/")[0] === groupKey);
 ---
 
 <nav class="ds-sidebar" aria-label="サイト内">
   {group && (
     <div class="ds-sidebar-group">
       <h2 class="ds-sidebar-heading">
-        {indexEntry ? (
+        {rootNode ? (
           <a
-            href={`/${indexEntry.id}`}
-            aria-current={indexEntry.id === currentId ? "page" : undefined}
+            href={`/${rootNode.id}`}
+            aria-current={rootNode.id === currentId ? "page" : undefined}
           >
             {group.label}
           </a>
@@ -70,17 +99,10 @@ const links = items
           group.label
         )}
       </h2>
-      {links.length > 0 && (
+      {topNodes.length > 0 && (
         <ul class="ds-sidebar-items">
-          {links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                aria-current={link.id === currentId ? "page" : undefined}
-              >
-                {link.title}
-              </a>
-            </li>
+          {topNodes.map((node) => (
+            <SidebarNode node={node} currentId={currentId} />
           ))}
         </ul>
       )}
@@ -93,10 +115,10 @@ const links = items
   {group && (
     <div class="ds-sidebar-group">
       <h2 class="ds-sidebar-heading">
-        {indexEntry ? (
+        {rootNode ? (
           <a
-            href={`/${indexEntry.id}`}
-            aria-current={indexEntry.id === currentId ? "page" : undefined}
+            href={`/${rootNode.id}`}
+            aria-current={rootNode.id === currentId ? "page" : undefined}
           >
             {group.label}
           </a>
@@ -104,17 +126,10 @@ const links = items
           group.label
         )}
       </h2>
-      {links.length > 0 && (
+      {topNodes.length > 0 && (
         <ul class="ds-sidebar-items">
-          {links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                aria-current={link.id === currentId ? "page" : undefined}
-              >
-                {link.title}
-              </a>
-            </li>
+          {topNodes.map((node) => (
+            <SidebarNode node={node} currentId={currentId} />
           ))}
         </ul>
       )}

@@ -1,0 +1,48 @@
+---
+// サイドバーの1ノード。子を持つ場合は折り畳み式にして、自分自身を再帰的に描画する。
+import SidebarNode from "./SidebarNode.astro";
+
+interface Node {
+	id: string;
+	title: string;
+	href: string;
+	children: Node[];
+}
+
+interface Props {
+	node: Node;
+	currentId: string;
+}
+
+const { node, currentId } = Astro.props;
+const hasChildren = node.children.length > 0;
+---
+
+<li>
+	{
+		hasChildren ? (
+			<details class="ds-sidebar-node" open>
+				<summary>
+					<a
+						href={node.href}
+						aria-current={node.id === currentId ? "page" : undefined}
+					>
+						{node.title}
+					</a>
+				</summary>
+				<ul class="ds-sidebar-items">
+					{node.children.map((child) => (
+						<SidebarNode node={child} currentId={currentId} />
+					))}
+				</ul>
+			</details>
+		) : (
+			<a
+				href={node.href}
+				aria-current={node.id === currentId ? "page" : undefined}
+			>
+				{node.title}
+			</a>
+		)
+	}
+</li>
