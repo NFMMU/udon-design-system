@@ -10,6 +10,8 @@ const docs = defineCollection({
 		topic: z.string().optional(),
 		// サイドバーやサイトマップでの並び順。小さいほど先頭。無いものは後ろ。
 		index: z.number().optional(),
+		// 開発中（astro dev）のみ表示し、本番ビルドでは非表示・検索対象外にする。
+		draft: z.boolean().optional(),
 	}),
 });
 

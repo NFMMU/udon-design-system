@@ -1,0 +1,48 @@
+---
+title: Stack
+description: 子要素を一定の間隔で並べる箱。
+topic: product_design
+---
+
+import { Stack, Card } from "@nfmmu/udon-react";
+
+## 説明
+
+子要素を一定の間隔で並べる箱。余白の値を迷わないための primitives で、`gap` には `Space.*` の値を渡す。
+
+## プレビュー
+
+<div class="example">
+  <Stack gap={24}>
+    <Card title="1 つ目">間隔 24px で縦に並びます。</Card>
+    <Card title="2 つ目">方向は horizontal にもできます。</Card>
+  </Stack>
+</div>
+
+## 使い方
+
+```tsx
+<Stack gap={24}>
+  <TextField label="店名" />
+  <Button>保存する</Button>
+</Stack>
+
+<Stack direction="horizontal" gap={16}>
+  <TagItem>うどん</TagItem>
+  <TagItem>関西</TagItem>
+</Stack>
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `gap` | `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64` | 16 | 子要素どうしの間隔（px）。 |
+| `direction` | `"vertical" / "horizontal"` | "vertical" | 並べる向き。 |
+| `as` | `ElementType` | "div" | 描画する要素。 |
+| `—` | `HTMLAttributes<HTMLDivElement>` | — | className・id など。 |
+
+## 注意
+
+- `gap` の値は `Space.*` トークンに対応する（4=Space.4、8=Space.8、12=Space.12、16=Space.16、24=Space.24、32=Space.32、48=Space.48、64=Space.64）。
+- 大きさの違う要素を横に並べるときは、必要に応じて各要素の幅を指定する。

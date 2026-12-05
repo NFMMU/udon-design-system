@@ -6,7 +6,11 @@ import Sidebar from "../components/Sidebar.astro";
 import Toc from "../components/Toc.astro";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("docs", (entry) => entry.id !== "index");
+  // 本番ビルドでは draft のページを生成しない（検索インデックスにも載らない）。
+  const entries = await getCollection(
+    "docs",
+    (entry) => entry.id !== "index" && !(entry.data.draft && import.meta.env.PROD),
+  );
   return entries.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },

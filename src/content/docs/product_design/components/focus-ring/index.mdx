@@ -1,0 +1,33 @@
+---
+title: FocusRing
+description: キーボード操作時に、フォーカス中の要素へ出す輪。
+topic: product_design
+---
+
+import { FocusRing } from "@nfmmu/udon-react";
+import { Button } from "@nfmmu/udon-react";
+
+
+
+## 説明
+
+キーボード操作時に、フォーカス中の要素へ出す輪。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-focusring--primary&viewMode=story" title="FocusRing のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-focusring--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<FocusRing><Button>保存する</Button></FocusRing>
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `—` | `HTMLAttributes<HTMLSpanElement>` | — | 包む要素の属性。 |

@@ -1,0 +1,99 @@
+---
+title: フィードバック
+description: 操作の結果を、成功・失敗・進行中・空の状態で分かりやすく返すためのパターンです。
+topic: product_design
+draft: true
+index: 5
+---
+
+import { Button, LoadingSpinner, Snackbar, Toast } from "@nfmmu/udon-react";
+
+## 概要
+
+フィードバックは、利用者の操作に対して「受け付けた」「成功した」「失敗した」「まだ処理中である」を返すパターンです。
+
+## 用語定義
+
+- **Toast**: 画面の隅に短時間だけ出す通知です。操作を止めません。
+- **Snackbar**: 画面下部に出し、操作や取り消しを添えられる通知です。
+- **空の状態**: まだ何も登録されていない、または検索結果が 0 件のときの表示です。
+
+## 基本的な考え方
+
+- 色だけで状態を表さず、文言とアイコンを添えます。
+- 成功は `Accent.Success` #2F6B45、情報は `Accent.Information` #3984AE、失敗は `Accent.Primary` #C8452D を使います。
+- 失敗の文言には、次の行動を書きます。「保存できませんでした。もう一度お試しください。」
+- 進行中は操作を止め、`aria-busy` を付けます。`Button` の `loading` を使います。
+- 通知は 1 画面に 1 つだけにし、重なったときは古いものを消します。
+- 空の状態には、次に何をするかを書きます。「加盟店を登録する」。
+
+## 構成
+
+| 要素 | 役割 | 余白・制約 |
+| --- | --- | --- |
+| Toast | 成功・失敗の短い通知。 | 300×60px。右上か右下。 |
+| Snackbar | 通知と操作。 | 340×60px。画面下から 24px。 |
+| LoadingSpinner | 読み込み中の表示。 | 48px。文言を添える。 |
+| Button loading | 操作ボタンの中の進行中。 | スピナー16〜20px。 |
+
+## レイアウト
+
+- Toast は画面の右下、Snackbar は画面下中央に置きます。
+- 通知と画面の端の間は 24px 空けます。
+- 通知が複数必要なときは、もっとも重要な 1 つだけを表示します。
+- 進行中の表示は、操作したボタンの位置を保ったまま置き、レイアウトが動かないようにします。
+
+## 種類
+
+- **成功**: 「保存しました」「削除しました」。
+- **失敗**: 「保存できませんでした。もう一度お試しください。」
+- **進行中**: 「保存中」「読み込み中」。
+- **空**: 「まだ加盟店が登録されていません」。
+- **警告**: 「入力内容を確認してください」。
+
+## ライティングパターン
+
+- 成功は「〜しました」で短く書きます。
+- 失敗は「〜できませんでした」に続けて、次の行動を 1 文で書きます。
+- 進行中は「〜中」で止めます。
+- 空の状態は、事実と次の行動を 1 文ずつにします。
+
+## プレビュー
+
+<div class="example">
+  <Toast>保存しました</Toast>
+  <Snackbar>削除しました</Snackbar>
+  <LoadingSpinner label="読み込み中" />
+  <Button loading loadingLabel="保存中">保存する</Button>
+</div>
+
+## 実装
+
+```tsx
+import { Button, Snackbar, Toast } from "@nfmmu/udon-react";
+
+export function Feedback() {
+  return (
+    <>
+      <Toast>保存しました</Toast>
+      <Snackbar action={<button type="button">元に戻す</button>}>削除しました</Snackbar>
+      <Button loading={saving} loadingLabel="保存中">
+        保存する
+      </Button>
+    </>
+  );
+}
+```
+
+## 関連リンク
+
+- [ワンクッションが必要な操作](one-more-cushion)
+- [Toast](/product_design/components/toast)
+- [Snackbar](/product_design/components/snackbar)
+- [LoadingSpinner](/product_design/components/loading-spinner)
+- [Button](/product_design/components/button)
+
+## 参考文献
+
+- [SmartHR Design System — フィードバック](https://smarthr.design/)
+- [pixiv Charcoal](https://charcoal.pixiv.design/)

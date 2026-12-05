@@ -21,7 +21,11 @@ const GROUPS = [
   { key: "components", label: "コンポーネント" },
 ];
 
-const entries = await getCollection("docs", (entry) => entry.id !== "index");
+// 本番ビルドでは draft のページを並べない。
+const entries = await getCollection(
+	"docs",
+	(entry) => entry.id !== "index" && !(entry.data.draft && import.meta.env.PROD),
+);
 
 // index メタデータの昇順で並べる。index が無いものは後ろに回す。
 const byIndex = (a: { index?: number; id: string }, b: { index?: number; id: string }) => {

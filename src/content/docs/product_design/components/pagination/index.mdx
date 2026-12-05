@@ -1,0 +1,37 @@
+---
+title: Pagination
+description: ページ移動。
+topic: product_design
+---
+
+import { Pagination } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+ページ移動。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-pagination--primary&viewMode=story" title="Pagination のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-pagination--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<Pagination page={p} totalPages={n} onChange={setP} />
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `page` | `number` | 必須 | 現在のページ。 |
+| `totalPages` | `number` | 必須 | 総ページ数。 |
+| `onChange` | `(page: number) => void` | — | 変更時の処理。 |
+| `size` | `"md" / "sm"` | "md" | 大きさ。 |
+| `disabled` | `boolean` | — | 操作不可。 |

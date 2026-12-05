@@ -1,0 +1,36 @@
+---
+title: TagItem
+description: 分類や状態を示すタグ。
+topic: product_design
+---
+
+import { TagItem } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+分類や状態を示すタグ。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-tagitem--primary&viewMode=story" title="TagItem のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-tagitem--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<TagItem onRemove={remove} removeLabel="タグを削除">タグ</TagItem>
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `active` | `boolean` | — | 選択中の状態。 |
+| `size` | `"md" / "sm"` | "md" | 大きさ。 |
+| `onRemove` | `() => void` | — | 削除の処理。 |
+| `removeLabel` | `string` | — | 削除の読み上げ名。 |

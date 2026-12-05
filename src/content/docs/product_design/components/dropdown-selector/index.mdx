@@ -1,0 +1,37 @@
+---
+title: DropdownSelector
+description: 単一の選択肢から選ぶ。
+topic: product_design
+---
+
+import { DropdownSelector } from "@nfmmu/udon-react";
+
+
+import { dropdownOptions as options } from "../../../../../components/preview-data";
+
+## 説明
+
+単一の選択肢から選ぶ。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-dropdownselector--primary&viewMode=story" title="DropdownSelector のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-dropdownselector--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<DropdownSelector label="分類" options={options} value={v} onChange={setV} />
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `label` | `string` | — | ラベル。 |
+| `options` | `{ value: string; label: string; disabled?: boolean }[]` | 必須 | 選択肢。 |
+| `invalid` | `boolean` | — | エラー状態。 |
+| `invalidText` | `string` | — | エラーの文言。 |
+| `assistiveText` | `string` | — | 補足の説明。 |

@@ -1,0 +1,35 @@
+---
+title: Button
+description: 主要な操作。1画面に1つまで。
+topic: product_design
+---
+
+import { Button } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+主要な操作。1画面に1つまで。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-button--primary&viewMode=story" title="Button のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-button--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<Button variant="primary" onClick={save}>保存する</Button>
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `"primary" / "secondary" / "ghost" / "danger"` | "primary" | 見た目の種類。 |
+| `size` | `"md" / "sm"` | "md" | 大きさ。 |
+| `—` | `ButtonHTMLAttributes` | — | type・disabled・onClick など。 |

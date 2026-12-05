@@ -1,0 +1,35 @@
+---
+title: ListItem
+description: 一覧の1行。
+topic: product_design
+---
+
+import { ListItem } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+一覧の1行。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-listitem--primary&viewMode=story" title="ListItem のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-listitem--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<ListItem title="作品" description="説明" onClick={open} />
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | 必須 | 見出し。 |
+| `description` | `ReactNode` | — | 説明。 |
+| `selected` | `boolean` | — | 選択中の状態。 |

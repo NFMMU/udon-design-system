@@ -1,0 +1,110 @@
+---
+title: モバイルレイアウト
+description: 幅の狭い画面で、1列の流れとタッチしやすい操作を保つためのパターンです。
+topic: product_design
+index: 1
+draft: true
+---
+
+import { AppHeader, Button, Container, Stack, TextField, TagItem } from "@nfmmu/udon-react";
+
+## 概要
+
+モバイルレイアウトは、375px 前後の画面幅でも内容が 1 列に流れ、主要な操作が押しやすい位置に収まるようにする配置のパターンです。
+
+## 用語定義
+
+- **モバイル**: 画面幅 767px 以下を指します。この幅では 2 カラムにせず、1 列に積みます。
+- **主操作**: その画面で 1 つだけ置く、いちばん重要な操作です。
+
+## 基本的な考え方
+
+- 1 画面 1 列を基本とし、横並びは 767px 以上でのみ使います。
+- 主操作は画面の中央から下寄せに置き、親指の届く範囲に収めます。
+- 操作の高さを 44px 以上に保ちます。`Button` の `md`（56px）を使い、`sm`（40px）はモバイルの主操作に使いません。
+- ヘッダーのメニューは、狭い幅では折りたたみ、開いたときに現在地とリンクの一覧を見せます。
+- 左右の余白は 24px（`Space.24`）で揃えます。
+
+## 構成
+
+| 要素 | 役割 | 余白・制約 |
+| --- | --- | --- |
+| AppHeader | サイト名とメニュー。狭い幅ではメニューを折りたたむ。 | 高さ 64px。左右 24px。 |
+| Container | 本文の横幅を 720px までに抑える。 | 左右 24px。 |
+| Stack | 見出し・本文・操作を一定の間隔で積む。 | 間隔 16〜24px。 |
+| Button | 主操作。 | 幅は 100%。高さ 56px。 |
+
+## レイアウト
+
+- ヘッダーの下に Container を置き、その中で Stack を 1 本だけ使います。
+- セクションとセクションの間は 48px 空けます。
+- 主操作は本文の末尾に置き、画面下から 24px 以上離します。
+- 2 カラムが必要な情報（画像と説明など）は、モバイルでは縦に積みます。
+
+## 種類
+
+- **1 列**: 既定の形。入力フォームや記事の詳細に向きます。
+- **ヘッダー折りたたみ**: メニューを `details` で隠し、タップで開きます。
+- **ボトム固定の主操作**: 入力が長い画面で、主操作だけを画面下に固定します。本文に隠れないよう、末尾に 88px の余白を足します。
+
+## ライティングパターン
+
+- 主操作は「保存する」「登録する」のように、動作をそのまま書きます。
+- ヘッダーのメニューは「ホーム」「加盟店一覧」のように名詞で短くします。
+- 検索のヒントは「加盟店を検索」のように、何を探すかを書きます。
+
+## プレビュー
+
+<div class="example">
+  <AppHeader
+    title="全国もちもちうどん連盟"
+    items={[{ label: "ホーム", href: "/", current: true }, { label: "プロダクトデザイン", href: "/product_design" }]}
+    searchPlaceholder="加盟店を検索"
+  />
+</div>
+
+<div class="example">
+  <Container>
+    <Stack gap={24}>
+      <TextField label="店名" placeholder="店名を入力してください" />
+      <TagItem>うどん</TagItem>
+      <Button>登録する</Button>
+    </Stack>
+  </Container>
+</div>
+
+## 実装
+
+```tsx
+import { AppHeader, Button, Container, Stack } from "@nfmmu/udon-react";
+
+export function MobilePage() {
+  return (
+    <>
+      <AppHeader
+        title="全国もちもちうどん連盟"
+        items={[{ label: "ホーム", href: "/", current: true }]}
+        searchPlaceholder="加盟店を検索"
+      />
+      <Container>
+        <Stack gap={24}>
+          <h1>加盟店を登録する</h1>
+          <Button>登録する</Button>
+        </Stack>
+      </Container>
+    </>
+  );
+}
+```
+
+## 関連リンク
+
+- [ページレイアウト](page-layout)
+- [AppHeader](/product_design/components/app-header)
+- [Container](/product_design/components/container)
+- [Stack](/product_design/components/stack)
+
+## 参考文献
+
+- [SmartHR Design System — モバイルレイアウト](https://smarthr.design/)
+- [Wantedly Design System](https://design.wantedly.com/)

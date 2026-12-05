@@ -1,0 +1,34 @@
+---
+title: IconButton
+description: アイコンだけの操作。読み上げ名を必ず付ける。
+topic: product_design
+---
+
+import { IconButton } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+アイコンだけの操作。読み上げ名を必ず付ける。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-iconbutton--primary&viewMode=story" title="IconButton のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-iconbutton--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<IconButton label="追加" onClick={add}>＋</IconButton>
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `label` | `string` | 必須 | 読み上げ用の名前。 |
+| `active` | `boolean` | — | 選択中の状態。 |

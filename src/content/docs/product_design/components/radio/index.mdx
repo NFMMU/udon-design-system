@@ -1,0 +1,34 @@
+---
+title: Radio
+description: 排他的な単一選択。
+topic: product_design
+---
+
+import { Radio } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+排他的な単一選択。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-radio--primary&viewMode=story" title="Radio のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-radio--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<Radio label="A" checked={v === "a"} onChange={setV} />
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | 必須 | ラベル。 |
+| `—` | `InputHTMLAttributes` | — | checked・onChange・disabled など。 |

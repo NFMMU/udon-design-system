@@ -10,10 +10,15 @@ const GROUPS = [
   { key: "introduction", label: "はじめに" },
   { key: "principle", label: "基本原則" },
   { key: "accessibility", label: "アクセシビリティ" },
+  { key: "product_design", label: "プロダクトデザイン" },
 ];
 
-const inGroup = (id: string, key: string) =>
-  key === "tokens" ? id === "tokens" : id === key || id.startsWith(`${key}/`);
+// 直下の子ページだけを対象にする（例: product_design/usability まで。その先は出さない）。
+const inGroup = (id: string, key: string) => {
+  if (id === key) return true;
+  if (!id.startsWith(`${key}/`)) return false;
+  return !id.slice(key.length + 1).includes("/");
+};
 
 // index メタデータの昇順で並べる。index が無いものは後ろに回す。
 const byIndex = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
@@ -27,7 +32,12 @@ const byIndex = (a: (typeof entries)[number], b: (typeof entries)[number]) => {
   return a.id.localeCompare(b.id, "ja");
 };
 
-const entries = await getCollection("docs", (entry) => entry.id !== "index");
+// 本番ビルドでは draft のページを並べない。
+const entries = await getCollection(
+  "docs",
+  (entry) =>
+    entry.id !== "index" && !(entry.data.draft && import.meta.env.PROD),
+);
 
 const groups = GROUPS.map((group) => {
   const items = entries

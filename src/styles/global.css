@@ -9,1009 +9,1090 @@
 @import "@nfmmu/udon-react/tokens.css";
 
 /*
+ * コンポーネントが使うユーティリティ（h-14 や px-6 など）は
+ * node_modules の中にあり、Tailwind は既定で走査しない。ここで明示する。
+ */
+@source "../../node_modules/@nfmmu/udon-react/dist";
+
+/*
  * 読み込んだ Web フォントを使う。@font-face のファミリ名は Astro がハッシュ付きで
  * 生成するため、Astro が出力する CSS 変数をトークンの先頭に置く。
  * （変数の値には最適化されたフォールバックも含まれる）
  */
 :root {
-  --udon-font-heading: var(--font-zen-kaku), "Hiragino Sans", sans-serif;
-  --udon-font-body: var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
-  --udon-font-mono: var(--font-m-plus-1-code), ui-monospace, monospace;
-  --udon-font-weight-normal: 400;
-  --udon-font-weight-bold: 700;
+	--udon-font-heading: var(--font-zen-kaku), "Hiragino Sans", sans-serif;
+	--udon-font-body: var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
+	--udon-font-mono: var(--font-m-plus-1-code), ui-monospace, monospace;
+	--udon-font-weight-normal: 400;
+	--udon-font-weight-bold: 700;
 }
 
 @theme {
-  /* 本文・コードのフォント。 */
-  --font-sans: var(--udon-font-body);
-  --font-mono: var(--udon-font-mono);
+	/* 本文・コードのフォント。 */
+	--font-sans: var(--udon-font-body);
+	--font-mono: var(--udon-font-mono);
 
-  /* udon トークンを Tailwind のユーティリティに載せる（bg-udon-primary など）。 */
-  --color-udon-bg: var(--udon-bg);
-  --color-udon-panel: var(--udon-panel);
-  --color-udon-line: var(--udon-line);
-  --color-udon-line-strong: var(--udon-line-strong);
-  --color-udon-text: var(--udon-text);
-  --color-udon-muted: var(--udon-muted);
-  --color-udon-primary: var(--udon-primary);
-  --color-udon-secondary: var(--udon-secondary);
-  --color-udon-accent: var(--udon-accent);
-  --color-udon-success: var(--udon-success);
-  --color-udon-info: var(--udon-info);
+	/* udon トークンを Tailwind のユーティリティに載せる（bg-udon-primary など）。 */
+	--color-udon-bg: var(--udon-bg);
+	--color-udon-panel: var(--udon-panel);
+	--color-udon-line: var(--udon-line);
+	--color-udon-line-strong: var(--udon-line-strong);
+	--color-udon-text: var(--udon-text);
+	--color-udon-muted: var(--udon-muted);
+	--color-udon-primary: var(--udon-primary);
+	--color-udon-secondary: var(--udon-secondary);
+	--color-udon-accent: var(--udon-accent);
+	--color-udon-success: var(--udon-success);
+	--color-udon-info: var(--udon-info);
 
-  --radius-udon-sm: var(--udon-radius-sm);
-  --radius-udon-md: var(--udon-radius-md);
-  --radius-udon-lg: var(--udon-radius-lg);
+	--radius-udon-sm: var(--udon-radius-sm);
+	--radius-udon-md: var(--udon-radius-md);
+	--radius-udon-lg: var(--udon-radius-lg);
 
-  --font-udon-heading: var(--udon-font-heading);
-  --font-udon-body: var(--udon-font-body);
-  --font-udon-mono: var(--udon-font-mono);
+	--font-udon-heading: var(--udon-font-heading);
+	--font-udon-body: var(--udon-font-body);
+	--font-udon-mono: var(--udon-font-mono);
 
-  --font-weight-normal: var(--udon-font-weight-normal);
-  --font-weight-bold: var(--udon-font-weight-bold);
+	--font-weight-normal: var(--udon-font-weight-normal);
+	--font-weight-bold: var(--udon-font-weight-bold);
 
-  --shadow-udon-sm: var(--udon-shadow-sm);
-  --shadow-udon-md: var(--udon-shadow-md);
+	--shadow-udon-sm: var(--udon-shadow-sm);
+	--shadow-udon-md: var(--udon-shadow-md);
 }
 
 @layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
 
-  body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    background-color: var(--udon-bg);
-    color: var(--udon-text);
-    font-family: var(--udon-font-body);
-    line-height: 1.9;
-  }
+	body {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		background-color: var(--udon-bg);
+		color: var(--udon-text);
+		font-family: var(--udon-font-body);
+		line-height: 1.9;
+	}
 
-  /* 本文へ飛ぶリンク。フォーカス時だけ表示する。 */
-  .ds-skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    z-index: 100;
-    padding: 0.5rem 1rem;
-    background-color: var(--udon-bg);
-    color: var(--udon-primary);
-    border: 2px solid var(--udon-accent);
-    border-radius: var(--udon-radius-sm);
-  }
+	/* 本文へ飛ぶリンク。フォーカス時だけ表示する。 */
+	.ds-skip-link {
+		position: absolute;
+		left: -9999px;
+		top: 0;
+		z-index: 100;
+		padding: 0.5rem 1rem;
+		background-color: var(--udon-bg);
+		color: var(--udon-primary);
+		border: 2px solid var(--udon-accent);
+		border-radius: var(--udon-radius-sm);
+	}
 
-  .ds-skip-link:focus {
-    left: 1rem;
-    top: 1rem;
-  }
+	.ds-skip-link:focus {
+		left: 1rem;
+		top: 1rem;
+	}
 }
 
 @layer components {
-  /* ヘッダー（SmartHR Design System 風の横並びナビ） */
-  .ds-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    height: 4rem;
-    border-bottom: 1px solid var(--udon-line);
-    background-color: var(--udon-bg);
-  }
-
-  .ds-header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    height: 100%;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .ds-header-title {
-    display: flex;
-    min-width: 0;
-    color: var(--udon-text);
-    font-family: var(--udon-font-heading);
-    font-size: 1.125rem;
-    font-weight: var(--udon-font-weight-bold);
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  /* 幅が足りないときは省略記号で切る */
-  .ds-header-title > span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ds-header-end {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .ds-header-nav ul {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ds-header-nav a {
-    color: var(--udon-muted);
-    font-size: 0.875rem;
-    font-weight: var(--udon-font-weight-bold);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .ds-header-nav a[aria-current="page"] {
-    color: var(--udon-primary);
-    font-weight: var(--udon-font-weight-bold);
-  }
-
-  .ds-header-nav a:hover {
-    color: var(--udon-text);
-  }
-
-  /* 検索の開き口 */
-  .ds-search {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    height: 2.25rem;
-    padding: 0 0.75rem;
-    color: var(--udon-muted);
-    font-weight: var(--udon-font-weight-bold);
-    font-family: inherit;
-    font-size: 0.875rem;
-    cursor: pointer;
-  }
-
-  .ds-search-icon {
-    flex: 0 0 auto;
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  .ds-search:hover {
-    border-color: var(--udon-line-strong);
-    color: var(--udon-text);
-  }
-
-  .ds-search:focus-visible {
-    outline: 2px solid var(--udon-accent);
-    outline-offset: 2px;
-  }
-
-  /* 検索ダイアログ */
-  .ds-search-dialog {
-    width: min(40rem, calc(100vw - 2rem));
-    max-height: min(32rem, calc(100vh - 4rem));
-    margin: auto;
-    padding: 1rem;
-    border: 1px solid var(--udon-line);
-    border-radius: var(--udon-radius-lg);
-    background-color: var(--udon-bg);
-    color: var(--udon-text);
-    box-shadow: var(--udon-shadow-md);
-  }
-
-  .ds-search-dialog::backdrop {
-    background-color: rgb(58 42 28 / 0.35);
-  }
-
-  .ds-search-head {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .ds-search-input {
-    flex: 1;
-    min-width: 0;
-    height: 2.5rem;
-    padding: 0 0.75rem;
-    border: 1px solid var(--udon-line);
-    border-radius: var(--udon-radius-md);
-    background-color: var(--udon-bg);
-    color: var(--udon-text);
-    font-family: inherit;
-    font-size: 1rem;
-  }
-
-  .ds-search-input:focus-visible {
-    outline: 2px solid var(--udon-accent);
-    outline-offset: 1px;
-  }
-
-  .ds-search-close {
-    height: 2.5rem;
-    padding: 0 1rem;
-    border: 1px solid var(--udon-line);
-    border-radius: var(--udon-radius-md);
-    background-color: var(--udon-bg);
-    color: var(--udon-text);
-    font-family: inherit;
-    font-size: 0.875rem;
-    cursor: pointer;
-  }
-
-  .ds-search-status {
-    margin: 0.75rem 0 0;
-    color: var(--udon-muted);
-    font-size: 0.8125rem;
-  }
-
-  .ds-search-results {
-    margin: 0.5rem 0 0;
-    padding: 0;
-    list-style: none;
-    overflow-y: auto;
-  }
-
-  .ds-search-results a {
-    display: block;
-    padding: 0.75rem;
-    border-radius: var(--udon-radius-md);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .ds-search-results a:hover {
-    background-color: var(--udon-panel);
-  }
-
-  .ds-search-result-title {
-    display: block;
-    font-family: var(--udon-font-heading);
-    font-weight: var(--udon-font-weight-bold);
-  }
-
-  .ds-search-result-excerpt {
-    display: block;
-    color: var(--udon-muted);
-    font-size: 0.8125rem;
-  }
-
-  .ds-search-result-excerpt mark {
-    background-color: var(--udon-secondary);
-    color: inherit;
-  }
-
-  /* 本文の幅と余白 */
-  .ds-main {
-    flex: 1;
-    width: 100%;
-    max-width: 48rem;
-    margin: 0 auto;
-    padding: 3rem 1.5rem 4rem;
-  }
-
-  /* サイドバーを置くページ（LP 以外）の 3 カラム。 */
-  .ds-main-sidebar {
-    max-width: 81rem;
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr) 11rem;
-    gap: 2rem;
-    align-items: start;
-  }
-
-  .ds-article {
-    max-width: 48rem;
-    min-width: 0;
-  }
-
-  /* サイドバー（デスクトップ） */
-  .ds-sidebar {
-    position: sticky;
-    top: 5rem;
-    max-height: calc(100vh - 6rem);
-    overflow-y: auto;
-    padding-right: 0.5rem;
-  }
-
-  /* モバイル用の折りたたみは、デスクトップでは出さない。 */
-  .ds-sidebar-sp {
-    display: none;
-  }
-
-  .ds-sidebar-group {
-    margin-bottom: 1.5rem;
-  }
-
-  /* セクションルートなので、小さくして見出しと区別する。 */
-  .ds-sidebar-heading {
-    margin: 0 0 0.5rem;
-    color: var(--udon-muted);
-    font-family: var(--udon-font-heading);
-    font-size: 0.75rem;
-    font-weight: var(--udon-font-weight-bold);
-    letter-spacing: 0.04em;
-  }
-
-  .ds-sidebar-heading a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .ds-sidebar-heading a:hover {
-    color: var(--udon-text);
-  }
-
-  .ds-sidebar-heading a[aria-current="page"] {
-    color: var(--udon-primary);
-  }
-
-  .ds-sidebar-items {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ds-sidebar-items a {
-    display: block;
-    padding: 0.25rem 0.5rem;
-    border-radius: var(--udon-radius-sm);
-    color: var(--udon-text);
-    font-weight: var(--udon-font-weight-bold);
-    font-size: 0.9375rem;
-    text-decoration: none;
-  }
-
-  .ds-sidebar-items a:hover {
-    background-color: var(--udon-panel);
-  }
-
-  .ds-sidebar-items a[aria-current="page"] {
-    background-color: var(--udon-secondary);
-    font-weight: var(--udon-font-weight-bold);
-  }
-
-  /* ネストした階層は、左に罫線を添えて字下げする。 */
-  .ds-sidebar-items .ds-sidebar-items {
-    margin-left: 0.375rem;
-    padding-left: 0.625rem;
-    border-left: 1px solid var(--udon-line-strong);
-  }
-
-  .ds-sidebar-items .ds-sidebar-items a {
-    padding-left: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: var(--udon-font-weight-normal);
-  }
-
-  /* 2 段階目以降はさらに小さくする。 */
-  .ds-sidebar-items .ds-sidebar-items .ds-sidebar-items a {
-    font-size: 0.8125rem;
-  }
-
-  .ds-sidebar-items .ds-sidebar-items a[aria-current="page"] {
-    font-weight: var(--udon-font-weight-bold);
-  }
-
-  /* 折り畳みノード */
-  .ds-sidebar-node > summary {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: var(--udon-radius-sm);
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .ds-sidebar-node > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* 行の中のリンクは、行の余白をそのまま使う。 */
-  .ds-sidebar-node > summary > a {
-    flex: 1;
-    min-width: 0;
-    padding: 0;
-    background: none;
-  }
-
-  /* 開閉の矢印。行の右端に置き、閉じているときは右、開いているときは下を向く。 */
-  .ds-sidebar-node > summary::after {
-    content: "";
-    flex: 0 0 auto;
-    width: 0.4rem;
-    height: 0.4rem;
-    border-top: 1.75px solid var(--udon-muted);
-    border-right: 1.75px solid var(--udon-muted);
-    transform: rotate(135deg);
-    transition: transform 0.15s ease;
-  }
-
-  .ds-sidebar-node:not([open]) > summary::after {
-    transform: rotate(-45deg);
-  }
-
-  .ds-sidebar-node > summary:hover {
-    background-color: var(--udon-panel);
-  }
-
-  .ds-sidebar-node > summary:hover::after {
-    border-color: var(--udon-text);
-  }
-
-  .ds-sidebar-node > summary:has(a[aria-current="page"]) {
-    background-color: var(--udon-secondary);
-  }
-
-  .ds-sidebar-node > summary:has(a[aria-current="page"]) > a {
-    font-weight: var(--udon-font-weight-bold);
-  }
-
-  .ds-sidebar-node > summary:focus-visible {
-    outline: 2px solid var(--udon-accent);
-    outline-offset: 2px;
-  }
-
-  /* モバイルの折りたたみ */
-  .ds-sidebar-sp > summary {
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--udon-line);
-    border-radius: var(--udon-radius-md);
-    background-color: var(--udon-bg);
-    color: var(--udon-text);
-    font-family: var(--udon-font-heading);
-    font-weight: var(--udon-font-weight-bold);
-    cursor: pointer;
-  }
-
-  .ds-sidebar-sp[open] > summary {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-
-  .ds-sidebar-sp > .ds-sidebar-group {
-    padding: 1rem 0.5rem;
-    border: 1px solid var(--udon-line);
-    border-top: 0;
-    border-radius: 0 0 var(--udon-radius-md) var(--udon-radius-md);
-    background-color: var(--udon-bg);
-  }
-
-  /* ページ内目次（右サイドバー） */
-  .ds-toc {
-    position: sticky;
-    top: 5rem;
-    max-height: calc(100vh - 6rem);
-    overflow-y: auto;
-  }
-
-  .ds-toc-heading {
-    margin: 0 0 0.5rem;
-    color: var(--udon-muted);
-    font-family: var(--udon-font-heading);
-    font-size: 0.75rem;
-    font-weight: var(--udon-font-weight-bold);
-    letter-spacing: 0.04em;
-  }
-
-  .ds-toc ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-left: 1px solid var(--udon-line);
-  }
-
-  .ds-toc a {
-    display: block;
-    padding: 0.25rem 0 0.25rem 0.75rem;
-    color: var(--udon-muted);
-    font-size: 0.875rem;
-    text-decoration: none;
-  }
-
-  .ds-toc a:hover {
-    color: var(--udon-text);
-  }
-
-  .ds-toc .ds-toc-depth3 a {
-    padding-left: 1.5rem;
-    font-size: 0.8125rem;
-  }
-
-  /* 見出しアンカーがヘッダーに隠れないようにする。 */
-  .md-content :is(h2, h3) {
-    scroll-margin-top: 5rem;
-  }
-
-  /* トップページは、カードを横に並べるため本文を広く取る。 */
-  .ds-main-wide {
-    max-width: 77.5rem;
-  }
-
-  /*
+	/* ヘッダー（SmartHR Design System 風の横並びナビ） */
+	.ds-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		height: 4rem;
+		border-bottom: 1px solid var(--udon-line);
+		background-color: var(--udon-bg);
+	}
+
+	.ds-header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		height: 100%;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+	}
+
+	.ds-header-title {
+		display: flex;
+		min-width: 0;
+		color: var(--udon-text);
+		font-family: var(--udon-font-heading);
+		font-size: 1.125rem;
+		font-weight: var(--udon-font-weight-bold);
+		letter-spacing: 0.01em;
+		text-decoration: none;
+	}
+
+	/* 幅が足りないときは省略記号で切る */
+	.ds-header-title > span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.ds-header-end {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.ds-header-nav ul {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ds-header-nav a {
+		color: var(--udon-muted);
+		font-size: 0.875rem;
+		font-weight: var(--udon-font-weight-bold);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.ds-header-nav a[aria-current="page"] {
+		color: var(--udon-primary);
+		font-weight: var(--udon-font-weight-bold);
+	}
+
+	.ds-header-nav a:hover {
+		color: var(--udon-text);
+	}
+
+	/* 検索の開き口 */
+	.ds-search {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		height: 2.25rem;
+		padding: 0 0.75rem;
+		color: var(--udon-muted);
+		font-weight: var(--udon-font-weight-bold);
+		font-family: inherit;
+		font-size: 0.875rem;
+		cursor: pointer;
+	}
+
+	.ds-search-icon {
+		flex: 0 0 auto;
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	.ds-search:hover {
+		border-color: var(--udon-line-strong);
+		color: var(--udon-text);
+	}
+
+	.ds-search:focus-visible {
+		outline: 2px solid var(--udon-accent);
+		outline-offset: 2px;
+	}
+
+	/* 検索ダイアログ */
+	.ds-search-dialog {
+		width: min(40rem, calc(100vw - 2rem));
+		max-height: min(32rem, calc(100vh - 4rem));
+		margin: auto;
+		padding: 1rem;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-lg);
+		background-color: var(--udon-bg);
+		color: var(--udon-text);
+		box-shadow: var(--udon-shadow-md);
+	}
+
+	.ds-search-dialog::backdrop {
+		background-color: rgb(58 42 28 / 0.35);
+	}
+
+	.ds-search-head {
+		display: flex;
+		gap: 0.5rem;
+	}
+
+	.ds-search-input {
+		flex: 1;
+		min-width: 0;
+		height: 2.5rem;
+		padding: 0 0.75rem;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-md);
+		background-color: var(--udon-bg);
+		color: var(--udon-text);
+		font-family: inherit;
+		font-size: 1rem;
+	}
+
+	.ds-search-input:focus-visible {
+		outline: 2px solid var(--udon-accent);
+		outline-offset: 1px;
+	}
+
+	.ds-search-close {
+		height: 2.5rem;
+		padding: 0 1rem;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-md);
+		background-color: var(--udon-bg);
+		color: var(--udon-text);
+		font-family: inherit;
+		font-size: 0.875rem;
+		cursor: pointer;
+	}
+
+	.ds-search-status {
+		margin: 0.75rem 0 0;
+		color: var(--udon-muted);
+		font-size: 0.8125rem;
+	}
+
+	.ds-search-results {
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+		overflow-y: auto;
+	}
+
+	.ds-search-results a {
+		display: block;
+		padding: 0.75rem;
+		border-radius: var(--udon-radius-md);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.ds-search-results a:hover {
+		background-color: var(--udon-panel);
+	}
+
+	.ds-search-result-title {
+		display: block;
+		font-family: var(--udon-font-heading);
+		font-weight: var(--udon-font-weight-bold);
+	}
+
+	.ds-search-result-excerpt {
+		display: block;
+		color: var(--udon-muted);
+		font-size: 0.8125rem;
+	}
+
+	.ds-search-result-excerpt mark {
+		background-color: var(--udon-secondary);
+		color: inherit;
+	}
+
+	/* 本文の幅と余白 */
+	.ds-main {
+		flex: 1;
+		width: 100%;
+		max-width: 48rem;
+		margin: 0 auto;
+		padding: 3rem 1.5rem 4rem;
+	}
+
+	/* サイドバーを置くページ（LP 以外）の 3 カラム。 */
+	.ds-main-sidebar {
+		max-width: 81rem;
+		display: grid;
+		grid-template-columns: 15rem minmax(0, 1fr) 11rem;
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.ds-article {
+		max-width: 48rem;
+		min-width: 0;
+	}
+
+	/* サイドバー（デスクトップ） */
+	.ds-sidebar {
+		position: sticky;
+		top: 5rem;
+		max-height: calc(100vh - 6rem);
+		overflow-y: auto;
+		padding-right: 0.5rem;
+	}
+
+	/* モバイル用の折りたたみは、デスクトップでは出さない。 */
+	.ds-sidebar-sp {
+		display: none;
+	}
+
+	.ds-sidebar-group {
+		margin-bottom: 1.5rem;
+	}
+
+	/* セクションルートなので、小さくして見出しと区別する。 */
+	.ds-sidebar-heading {
+		margin: 0 0 0.5rem;
+		color: var(--udon-muted);
+		font-family: var(--udon-font-heading);
+		font-size: 0.75rem;
+		font-weight: var(--udon-font-weight-bold);
+		letter-spacing: 0.04em;
+	}
+
+	.ds-sidebar-heading a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.ds-sidebar-heading a:hover {
+		color: var(--udon-text);
+	}
+
+	.ds-sidebar-heading a[aria-current="page"] {
+		color: var(--udon-primary);
+	}
+
+	.ds-sidebar-items {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ds-sidebar-items a {
+		display: block;
+		padding: 0.25rem 0.5rem;
+		border-radius: var(--udon-radius-sm);
+		color: var(--udon-text);
+		font-weight: var(--udon-font-weight-bold);
+		font-size: 0.9375rem;
+		text-decoration: none;
+	}
+
+	.ds-sidebar-items a:hover {
+		background-color: var(--udon-panel);
+	}
+
+	.ds-sidebar-items a[aria-current="page"] {
+		background-color: var(--udon-secondary);
+		font-weight: var(--udon-font-weight-bold);
+	}
+
+	/* ネストした階層は、左に罫線を添えて字下げする。 */
+	.ds-sidebar-items .ds-sidebar-items {
+		margin-left: 0.375rem;
+		padding-left: 0.625rem;
+		border-left: 1px solid var(--udon-line-strong);
+	}
+
+	.ds-sidebar-items .ds-sidebar-items a {
+		padding-left: 0.5rem;
+		font-size: 0.875rem;
+		font-weight: var(--udon-font-weight-normal);
+	}
+
+	/* 2 段階目以降はさらに小さくする。 */
+	.ds-sidebar-items .ds-sidebar-items .ds-sidebar-items a {
+		font-size: 0.8125rem;
+	}
+
+	.ds-sidebar-items .ds-sidebar-items a[aria-current="page"] {
+		font-weight: var(--udon-font-weight-bold);
+	}
+
+	/* 折り畳みノード */
+	.ds-sidebar-node > summary {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding: 0.25rem 0.5rem;
+		border-radius: var(--udon-radius-sm);
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.ds-sidebar-node > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	/* 行の中のリンクは、行の余白をそのまま使う。 */
+	.ds-sidebar-node > summary > a {
+		flex: 1;
+		min-width: 0;
+		padding: 0;
+		background: none;
+	}
+
+	/* 開閉の矢印。行の右端に置き、閉じているときは右、開いているときは下を向く。 */
+	.ds-sidebar-node > summary::after {
+		content: "";
+		flex: 0 0 auto;
+		width: 0.4rem;
+		height: 0.4rem;
+		border-top: 1.75px solid var(--udon-muted);
+		border-right: 1.75px solid var(--udon-muted);
+		transform: rotate(135deg);
+		transition: transform 0.15s ease;
+	}
+
+	.ds-sidebar-node:not([open]) > summary::after {
+		transform: rotate(-45deg);
+	}
+
+	.ds-sidebar-node > summary:hover {
+		background-color: var(--udon-panel);
+	}
+
+	.ds-sidebar-node > summary:hover::after {
+		border-color: var(--udon-text);
+	}
+
+	.ds-sidebar-node > summary:has(a[aria-current="page"]) {
+		background-color: var(--udon-secondary);
+	}
+
+	.ds-sidebar-node > summary:has(a[aria-current="page"]) > a {
+		font-weight: var(--udon-font-weight-bold);
+	}
+
+	.ds-sidebar-node > summary:focus-visible {
+		outline: 2px solid var(--udon-accent);
+		outline-offset: 2px;
+	}
+
+	/* モバイルの折りたたみ */
+	.ds-sidebar-sp > summary {
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-md);
+		background-color: var(--udon-bg);
+		color: var(--udon-text);
+		font-family: var(--udon-font-heading);
+		font-weight: var(--udon-font-weight-bold);
+		cursor: pointer;
+	}
+
+	.ds-sidebar-sp[open] > summary {
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	.ds-sidebar-sp > .ds-sidebar-group {
+		padding: 1rem 0.5rem;
+		border: 1px solid var(--udon-line);
+		border-top: 0;
+		border-radius: 0 0 var(--udon-radius-md) var(--udon-radius-md);
+		background-color: var(--udon-bg);
+	}
+
+	/* ページ内目次（右サイドバー） */
+	.ds-toc {
+		position: sticky;
+		top: 5rem;
+		max-height: calc(100vh - 6rem);
+		overflow-y: auto;
+	}
+
+	.ds-toc-heading {
+		margin: 0 0 0.5rem;
+		color: var(--udon-muted);
+		font-family: var(--udon-font-heading);
+		font-size: 0.75rem;
+		font-weight: var(--udon-font-weight-bold);
+		letter-spacing: 0.04em;
+	}
+
+	.ds-toc ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-left: 1px solid var(--udon-line);
+	}
+
+	.ds-toc a {
+		display: block;
+		padding: 0.25rem 0 0.25rem 0.75rem;
+		color: var(--udon-muted);
+		font-size: 0.875rem;
+		text-decoration: none;
+	}
+
+	.ds-toc a:hover {
+		color: var(--udon-text);
+	}
+
+	.ds-toc .ds-toc-depth3 a {
+		padding-left: 1.5rem;
+		font-size: 0.8125rem;
+	}
+
+	/* 見出しアンカーがヘッダーに隠れないようにする。 */
+	.md-content :is(h2, h3) {
+		scroll-margin-top: 5rem;
+	}
+
+	/* トップページは、カードを横に並べるため本文を広く取る。 */
+	.ds-main-wide {
+		max-width: 77.5rem;
+	}
+
+	/*
 	 * hero の左端を、子カードの左端（テキスト列の幅＋間隔の分だけ右）に揃える。
 	 * 狭い幅で縦積みになるときは、下のメディアクエリで 0 に戻す。
 	 */
-  .ds-main-wide .hero-inner {
-    max-width: 48rem;
-    margin-left: calc(var(--ds-nav-text) + var(--ds-nav-gap));
-  }
+	.ds-main-wide .hero-inner {
+		max-width: 48rem;
+		margin-left: calc(var(--ds-nav-text) + var(--ds-nav-gap));
+	}
 
-  /* トップページのヒーロー */
-  .hero {
-    padding: 3rem 0 2rem;
-    border-bottom: 1px solid var(--udon-line);
-  }
+	/* トップページのヒーロー */
+	.hero {
+		padding: 3rem 0 2rem;
+		border-bottom: 1px solid var(--udon-line);
+	}
 
-  .hero h1 {
-    margin: 0 0 1.5rem;
-    font-family: var(--udon-font-heading);
-    font-size: 2.25rem;
-    font-weight: var(--udon-font-weight-bold);
-    line-height: 1.4;
-  }
+	.hero h1 {
+		margin: 0 0 1.5rem;
+		font-family: var(--udon-font-heading);
+		font-size: 2.25rem;
+		font-weight: var(--udon-font-weight-bold);
+		line-height: 1.4;
+	}
 
-  .hero p {
-    color: var(--udon-muted);
-  }
+	.hero p {
+		color: var(--udon-muted);
+	}
 
-  /* トップページのナビゲーション（左にテキスト、右に子カード） */
-  :root {
-    /* 左のテキスト列の幅と、テキストとカードの間隔。hero の位置合わせにも使う。 */
-    --ds-nav-text: 320px;
-    --ds-nav-gap: 40px;
-  }
+	/* トップページのナビゲーション（左にテキスト、右に子カード） */
+	:root {
+		/* 左のテキスト列の幅と、テキストとカードの間隔。hero の位置合わせにも使う。 */
+		--ds-nav-text: 320px;
+		--ds-nav-gap: 40px;
+	}
 
-  .ds-cards-section {
-    padding: 3rem 0 1rem;
-  }
+	.ds-cards-section {
+		padding: 3rem 0 1rem;
+	}
 
-  .ds-nav-section {
-    display: flex;
-    gap: var(--ds-nav-gap);
-    align-items: flex-start;
-    margin: 0 0 3.5rem;
-  }
+	.ds-nav-section {
+		display: flex;
+		gap: var(--ds-nav-gap);
+		align-items: flex-start;
+		margin: 0 0 3.5rem;
+	}
 
-  .ds-nav-section-head {
-    width: var(--ds-nav-text);
-    flex: 0 0 var(--ds-nav-text);
-  }
+	.ds-nav-section-head {
+		width: var(--ds-nav-text);
+		flex: 0 0 var(--ds-nav-text);
+	}
 
-  .ds-nav-section-head h2 {
-    margin: 0 0 0.5rem;
-    font-family: var(--udon-font-heading);
-    font-size: 1.5rem;
-    font-weight: var(--udon-font-weight-bold);
-    line-height: 1.5;
-  }
+	.ds-nav-section-head h2 {
+		margin: 0 0 0.5rem;
+		font-family: var(--udon-font-heading);
+		font-size: 1.5rem;
+		font-weight: var(--udon-font-weight-bold);
+		line-height: 1.5;
+	}
 
-  .ds-nav-section-head p {
-    margin: 0 0 0.75rem;
-    color: var(--udon-muted);
-  }
+	.ds-nav-section-head p {
+		margin: 0 0 0.75rem;
+		color: var(--udon-muted);
+	}
 
-  .ds-nav-section-head .ds-nav-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    color: var(--udon-primary);
-    font-size: 0.875rem;
-    font-weight: var(--udon-font-weight-bold);
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
+	.ds-nav-section-head .ds-nav-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		color: var(--udon-primary);
+		font-size: 0.875rem;
+		font-weight: var(--udon-font-weight-bold);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
 
-  /* 右向きの矢印。装飾なので中身は空にする。 */
-  .ds-nav-section-head .ds-nav-more::after {
-    content: "";
-    flex: 0 0 auto;
-    width: 0.4rem;
-    height: 0.4rem;
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    transform: rotate(45deg);
-  }
+	/* 右向きの矢印。装飾なので中身は空にする。 */
+	.ds-nav-section-head .ds-nav-more::after {
+		content: "";
+		flex: 0 0 auto;
+		width: 0.4rem;
+		height: 0.4rem;
+		border-top: 2px solid currentColor;
+		border-right: 2px solid currentColor;
+		transform: rotate(45deg);
+	}
 
-  .ds-nav-section-head .ds-nav-more:hover {
-    color: var(--udon-accent);
-  }
+	.ds-nav-section-head .ds-nav-more:hover {
+		color: var(--udon-accent);
+	}
 
-  .ds-nav-links {
-    width: 832px;
-    max-width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+	.ds-nav-links {
+		width: 832px;
+		max-width: 100%;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 
-  .ds-nav-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-    border: 1px solid var(--udon-line);
-    border-radius: var(--udon-radius-md);
-    background-color: var(--udon-bg);
-    color: inherit;
-    text-decoration: none;
-    transition:
-      border-color 0.15s ease,
-      box-shadow 0.15s ease;
-  }
+	.ds-nav-card {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-md);
+		background-color: var(--udon-bg);
+		color: inherit;
+		text-decoration: none;
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+	}
 
-  .ds-nav-card:hover {
-    border-color: var(--udon-line-strong);
-    box-shadow: var(--udon-shadow-sm);
-  }
+	.ds-nav-card:hover {
+		border-color: var(--udon-line-strong);
+		box-shadow: var(--udon-shadow-sm);
+	}
 
-  .ds-nav-card:focus-visible {
-    outline: 2px solid var(--udon-accent);
-    outline-offset: 2px;
-  }
+	.ds-nav-card:focus-visible {
+		outline: 2px solid var(--udon-accent);
+		outline-offset: 2px;
+	}
 
-  /* 子カードの画像。実物に差し替えるまでの仮のプレースホルダ。 */
-  .ds-nav-card .ds-nav-card-media {
-    display: block;
-    aspect-ratio: 16 / 9;
-    border-bottom: 1px solid var(--udon-line);
-    background-image: linear-gradient(
-      135deg,
-      var(--udon-panel) 0%,
-      var(--udon-secondary) 100%
-    );
-  }
+	/* 子カードの画像。実物に差し替えるまでの仮のプレースホルダ。 */
+	.ds-nav-card .ds-nav-card-media {
+		display: block;
+		aspect-ratio: 16 / 9;
+		border-bottom: 1px solid var(--udon-line);
+		background-image: linear-gradient(
+			135deg,
+			var(--udon-panel) 0%,
+			var(--udon-secondary) 100%
+		);
+	}
 
-  .ds-nav-card .ds-nav-card-title {
-    padding: 0.875rem 1rem;
-    font-family: var(--udon-font-heading);
-    font-size: 1rem;
-    font-weight: var(--udon-font-weight-bold);
-    line-height: 1.5;
-  }
+	.ds-nav-card .ds-nav-card-title {
+		padding: 0.875rem 1rem;
+		font-family: var(--udon-font-heading);
+		font-size: 1rem;
+		font-weight: var(--udon-font-weight-bold);
+		line-height: 1.5;
+	}
 
-  /* 本文（Markdown の組版） */
-  .md-content {
-    color: var(--udon-text);
-  }
+	/* 本文（Markdown の組版） */
+	.md-content {
+		color: var(--udon-text);
+	}
 
-  .md-content :is(h1, h2, h3, h4, h5, h6) {
-    font-family: var(--udon-font-heading);
-    font-weight: var(--udon-font-weight-bold);
-    line-height: 1.5;
-  }
+	.md-content :is(h1, h2, h3, h4, h5, h6) {
+		font-family: var(--udon-font-heading);
+		font-weight: var(--udon-font-weight-bold);
+		line-height: 1.5;
+	}
 
-  .md-content h1 {
-    margin: 0 0 1.5rem;
-    font-size: 2rem;
-  }
+	.md-content h1 {
+		margin: 0 0 1.5rem;
+		font-size: 2rem;
+	}
 
-  .md-content h2 {
-    margin: 3rem 0 1rem;
-    padding-bottom: 0.375rem;
-    border-bottom: 1px solid var(--udon-line);
-    font-size: 1.5rem;
-  }
+	.md-content h2 {
+		margin: 3rem 0 1rem;
+		padding-bottom: 0.375rem;
+		border-bottom: 1px solid var(--udon-line);
+		font-size: 1.5rem;
+	}
 
-  .md-content h3 {
-    margin: 2rem 0 0.75rem;
-    font-size: 1.25rem;
-  }
+	.md-content h3 {
+		margin: 2rem 0 0.75rem;
+		font-size: 1.25rem;
+	}
 
-  .md-content h4 {
-    margin: 1.5rem 0 0.5rem;
-    font-size: 1.0625rem;
-  }
+	.md-content h4 {
+		margin: 1.5rem 0 0.5rem;
+		font-size: 1.0625rem;
+	}
 
-  .md-content p {
-    margin: 1rem 0;
-  }
+	.md-content p {
+		margin: 1rem 0;
+	}
 
-  .md-content :is(ul, ol) {
-    margin: 1rem 0;
-    padding-left: 1.5rem;
-  }
+	.md-content :is(ul, ol) {
+		margin: 1rem 0;
+		padding-left: 1.5rem;
+	}
 
-  .md-content ul {
-    list-style-type: disc;
-  }
+	.md-content ul {
+		list-style-type: disc;
+	}
 
-  .md-content ol {
-    list-style-type: decimal;
-  }
+	.md-content ol {
+		list-style-type: decimal;
+	}
 
-  .md-content li {
-    margin: 0.375rem 0;
-  }
+	.md-content li {
+		margin: 0.375rem 0;
+	}
 
-  .md-content a {
-    color: var(--udon-primary);
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
+	.md-content a {
+		color: var(--udon-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
 
-  .md-content a:hover {
-    color: var(--udon-accent);
-  }
+	.md-content a:hover {
+		color: var(--udon-accent);
+	}
 
-  .md-content :not(pre) > code {
-    padding: 0.125rem 0.375rem;
-    border-radius: var(--udon-radius-sm);
-    background-color: var(--udon-panel);
-    font-family: var(--udon-font-mono);
-    font-size: 0.875em;
-  }
+	.md-content :not(pre) > code {
+		padding: 0.125rem 0.375rem;
+		border-radius: var(--udon-radius-sm);
+		background-color: var(--udon-panel);
+		font-family: var(--udon-font-mono);
+		font-size: 0.875em;
+	}
 
-  .md-content pre {
-    margin: 1.5rem 0;
-    padding: 1rem;
-    overflow-x: auto;
-    border: 1px solid var(--udon-line);
-    border-radius: var(--udon-radius-md);
-    background-color: var(--udon-panel);
-    font-family: var(--udon-font-mono);
-    font-size: 0.875rem;
-    line-height: 1.7;
-  }
+	.md-content pre {
+		margin: 1.5rem 0;
+		padding: 1rem;
+		overflow-x: auto;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-md);
+		background-color: var(--udon-panel);
+		font-family: var(--udon-font-mono);
+		font-size: 0.875rem;
+		line-height: 1.7;
+	}
 
-  .md-content blockquote {
-    margin: 1.5rem 0;
-    padding-left: 1rem;
-    border-left: 3px solid var(--udon-line-strong);
-    color: var(--udon-muted);
-  }
+	.md-content blockquote {
+		margin: 1.5rem 0;
+		padding-left: 1rem;
+		border-left: 3px solid var(--udon-line-strong);
+		color: var(--udon-muted);
+	}
 
-  .md-content hr {
-    margin: 2.5rem 0;
-    border: 0;
-    border-top: 1px solid var(--udon-line);
-  }
+	.md-content hr {
+		margin: 2.5rem 0;
+		border: 0;
+		border-top: 1px solid var(--udon-line);
+	}
 
-  .md-content img {
-    max-width: 100%;
-    height: auto;
-  }
+	.md-content img {
+		max-width: 100%;
+		height: auto;
+	}
 
-  .md-content table {
-    width: 100%;
-    margin: 1.5rem 0;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-  }
+	.md-content table {
+		width: 100%;
+		margin: 1.5rem 0;
+		border-collapse: collapse;
+		font-size: 0.9375rem;
+	}
 
-  .md-content :is(th, td) {
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--udon-line);
-    text-align: left;
-  }
+	.md-content :is(th, td) {
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--udon-line);
+		text-align: left;
+	}
 
-  .md-content th {
-    background-color: var(--udon-panel);
-    font-weight: var(--udon-font-weight-bold);
-  }
+	.md-content th {
+		background-color: var(--udon-panel);
+		font-weight: var(--udon-font-weight-bold);
+	}
 
-  /*
+	/*
    * コンポーネントの見本。設計上、見本は白い面に置くので
    * テーマに関わらず --udon-bg / --udon-text を使う。
    */
-  .example {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.5rem;
-    border: 1px solid var(--udon-line);
-    border-radius: var(--udon-radius-md);
-    background: var(--udon-bg);
-    color: var(--udon-text);
-  }
+	.example {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.5rem;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-md);
+		background: var(--udon-bg);
+		color: var(--udon-text);
+	}
 
-  /* フッター（サイトマップ） */
-  .ds-footer {
-    border-top: 1px solid var(--udon-line);
-    font-size: 0.875rem;
-  }
+	/* Storybook のプレビュー（iframe） */
+	.ds-preview-frame {
+		display: block;
+		width: 100%;
+		height: 24rem;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-md);
+		background: var(--udon-bg);
+	}
 
-  .ds-footer-inner {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 2rem;
-    max-width: 81rem;
-    margin: 0 auto;
-    padding: 3rem 1.5rem 2rem;
-  }
+	.ds-preview-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 2.5rem;
+		margin-top: 1rem;
+		padding: 0 1.25rem;
+		border: 1px solid var(--udon-primary);
+		border-radius: var(--udon-radius-md);
+		background: var(--udon-bg);
+		color: var(--udon-primary);
+		font-family: var(--udon-font-heading);
+		font-size: 0.875rem;
+		font-weight: 700;
+		text-decoration: none;
+		cursor: pointer;
+	}
 
-  .ds-footer-name {
-    margin: 0 0 0.25rem;
-    color: var(--udon-text);
-    font-family: var(--udon-font-heading);
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
+	.ds-preview-button:hover {
+		background: var(--udon-secondary);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
 
-  .ds-footer-org {
-    margin: 0;
-  }
+	.ds-preview-button:focus-visible {
+		outline: 2px solid var(--udon-accent);
+		outline-offset: 2px;
+	}
 
-  .ds-footer-sitemap {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-    gap: 2rem;
-  }
+	/* デザイントークンのプレビュー（色の見本） */
+	.ds-swatches {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+		gap: 1rem;
+		margin: 1.5rem 0;
+	}
 
-  .ds-footer-heading {
-    margin: 0 0 0.5rem;
-    color: var(--udon-text);
-    font-family: var(--udon-font-heading);
-    font-size: 0.8125rem;
-    font-weight: 700;
-  }
+	.ds-swatch {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 0.5rem;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-md);
+		background-color: var(--udon-bg);
+	}
 
-  .ds-footer-heading a {
-    color: inherit;
-    text-decoration: none;
-  }
+	.ds-swatch-chip {
+		display: block;
+		height: 3rem;
+		border: 1px solid var(--udon-line);
+		border-radius: var(--udon-radius-sm);
+	}
 
-  .ds-footer-heading a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
+	.ds-swatch-name {
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
 
-  .ds-footer-group ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+	.ds-swatch-value {
+		color: var(--udon-muted);
+		font-family: var(--udon-font-mono);
+		font-size: 0.75rem;
+	}
 
-  .ds-footer-group a {
-    display: block;
-    padding: 0.125rem 0;
-    color: var(--udon-muted);
-    text-decoration: none;
-  }
+	/* フッター（サイトマップ） */
+	.ds-footer {
+		border-top: 1px solid var(--udon-line);
+		font-size: 0.875rem;
+	}
 
-  .ds-footer-group a:hover,
-  .ds-footer-name a:hover,
-  .ds-footer-org a:hover {
-    color: var(--udon-text);
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
+	.ds-footer-inner {
+		display: grid;
+		grid-template-columns: 15rem minmax(0, 1fr);
+		gap: 2rem;
+		max-width: 81rem;
+		margin: 0 auto;
+		padding: 3rem 1.5rem 2rem;
+	}
 
-  .ds-footer-bottom {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    max-width: 81rem;
-    margin: 0 auto;
-    padding: 1.5rem;
-    border-top: 1px solid var(--udon-line);
-  }
+	.ds-footer-name {
+		margin: 0 0 0.25rem;
+		color: var(--udon-text);
+		font-family: var(--udon-font-heading);
+		font-size: 1.125rem;
+		font-weight: 700;
+	}
 
-  .ds-footer-bottom p {
-    margin: 0;
-  }
+	.ds-footer-org {
+		margin: 0;
+	}
 
-  .ds-footer-bottom ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+	.ds-footer-sitemap {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+		gap: 2rem;
+	}
 
-  .ds-footer-bottom a {
-    color: var(--udon-muted);
-    text-decoration: none;
-  }
+	.ds-footer-heading {
+		margin: 0 0 0.5rem;
+		color: var(--udon-text);
+		font-family: var(--udon-font-heading);
+		font-size: 0.8125rem;
+		font-weight: 700;
+	}
 
-  .ds-footer-bottom a:hover {
-    color: var(--udon-text);
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
+	.ds-footer-heading a {
+		color: inherit;
+		text-decoration: none;
+	}
 
-  /* 狭い幅では、ブランド名とサイトマップを縦に積む。 */
-  @media (max-width: 63.99rem) {
-    .ds-footer-inner {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
-      padding: 2rem 1.5rem 1.5rem;
-    }
+	.ds-footer-heading a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
 
-    .ds-footer-sitemap {
-      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-      gap: 1.5rem;
-    }
+	.ds-footer-group ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 
-    .ds-footer-bottom {
-      padding: 1.25rem 1.5rem;
-    }
-  }
+	.ds-footer-group a {
+		display: block;
+		padding: 0.125rem 0;
+		color: var(--udon-muted);
+		text-decoration: none;
+	}
 
-  @media (max-width: 49.99rem) {
-    .ds-header-nav {
-      display: none;
-    }
+	.ds-footer-group a:hover,
+	.ds-footer-name a:hover,
+	.ds-footer-org a:hover {
+		color: var(--udon-text);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
 
-    .ds-header-end {
-      gap: 1rem;
-    }
+	.ds-footer-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		max-width: 81rem;
+		margin: 0 auto;
+		padding: 1.5rem;
+		border-top: 1px solid var(--udon-line);
+	}
 
-    .ds-header-social {
-      display: none;
-    }
+	.ds-footer-bottom p {
+		margin: 0;
+	}
 
-    .hero h1 {
-      font-size: 1.75rem;
-    }
+	.ds-footer-bottom ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 
-    .ds-footer-sitemap {
-      grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-    }
-  }
+	.ds-footer-bottom a {
+		color: var(--udon-muted);
+		text-decoration: none;
+	}
 
-  /* 目次を置けない幅では、サイドバーと本文の 2 カラムにする。 */
-  @media (max-width: 79.99rem) {
-    .ds-main-sidebar {
-      grid-template-columns: 15rem minmax(0, 1fr);
-    }
+	.ds-footer-bottom a:hover {
+		color: var(--udon-text);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
 
-    .ds-toc {
-      display: none;
-    }
-  }
+	/* 狭い幅では、ブランド名とサイトマップを縦に積む。 */
+	@media (max-width: 63.99rem) {
+		.ds-footer-inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2rem;
+			padding: 2rem 1.5rem 1.5rem;
+		}
 
-  /* 幅が足りないときは、テキストとカードを縦に積む。 */
-  @media (max-width: 63.99rem) {
-    .ds-nav-section {
-      flex-direction: column;
-      gap: 1.5rem;
-    }
+		.ds-footer-sitemap {
+			grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+			gap: 1.5rem;
+		}
 
-    .ds-nav-section-head {
-      width: auto;
-      flex: 0 0 auto;
-    }
+		.ds-footer-bottom {
+			padding: 1.25rem 1.5rem;
+		}
+	}
 
-    .ds-nav-links {
-      width: 100%;
-    }
+	@media (max-width: 49.99rem) {
+		.ds-header-nav {
+			display: none;
+		}
 
-    /* カードが本文の左端に戻るので、hero も左端へ戻す。 */
-    .ds-main-wide .hero-inner {
-      margin-left: 0;
-    }
+		.ds-header-end {
+			gap: 1rem;
+		}
 
-    /* サイドバーは 1 カラムの先頭に、折りたたみで置く。 */
-    .ds-main-sidebar {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
-    }
+		.ds-header-social {
+			display: none;
+		}
 
-    .ds-sidebar {
-      display: none;
-    }
+		.hero h1 {
+			font-size: 1.75rem;
+		}
 
-    .ds-sidebar-sp {
-      display: block;
-    }
+		.ds-footer-sitemap {
+			grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+		}
+	}
 
-    .ds-article {
-      max-width: none;
-    }
-  }
+	/* 目次を置けない幅では、サイドバーと本文の 2 カラムにする。 */
+	@media (max-width: 79.99rem) {
+		.ds-main-sidebar {
+			grid-template-columns: 15rem minmax(0, 1fr);
+		}
 
-  @media (max-width: 40rem) {
-    .ds-nav-links {
-      grid-template-columns: 1fr;
-    }
-  }
+		.ds-toc {
+			display: none;
+		}
+	}
+
+	/* 幅が足りないときは、テキストとカードを縦に積む。 */
+	@media (max-width: 63.99rem) {
+		.ds-nav-section {
+			flex-direction: column;
+			gap: 1.5rem;
+		}
+
+		.ds-nav-section-head {
+			width: auto;
+			flex: 0 0 auto;
+		}
+
+		.ds-nav-links {
+			width: 100%;
+		}
+
+		/* カードが本文の左端に戻るので、hero も左端へ戻す。 */
+		.ds-main-wide .hero-inner {
+			margin-left: 0;
+		}
+
+		/* サイドバーは 1 カラムの先頭に、折りたたみで置く。 */
+		.ds-main-sidebar {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2rem;
+		}
+
+		.ds-sidebar {
+			display: none;
+		}
+
+		.ds-sidebar-sp {
+			display: block;
+		}
+
+		.ds-article {
+			max-width: none;
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.ds-nav-links {
+			grid-template-columns: 1fr;
+		}
+	}
 }

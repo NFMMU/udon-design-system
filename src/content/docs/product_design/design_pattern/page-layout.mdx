@@ -1,0 +1,120 @@
+---
+title: ページレイアウト
+description: ヘッダー・本文・補助領域・フッターの位置関係を定め、どの画面でも同じ骨格で読めるようにするパターンです。
+topic: product_design
+index: 3
+draft: true
+---
+
+import { AppHeader, Breadcrumb, Container, Stack } from "@nfmmu/udon-react";
+
+## 概要
+
+ページレイアウトは、画面全体をヘッダー・本文・補助領域・フッターに分け、それぞれの幅と余白を共通のルールで固定するパターンです。
+
+## 用語定義
+
+- **本文**: その画面の主内容が入る領域です。
+- **補助領域**: 本文の補足や、一覧・目次などを置く 2 つ目の領域です。
+- **Container**: 横幅の上限を決める箱です。`content` は 720px、`wide` は 1680px です。
+
+## 基本的な考え方
+
+- ヘッダーは全幅に置き、中の要素だけを 1680px に揃えます。
+- 本文の幅は 720px を基本とし、一覧や設定など広い画面では 1680px を使います。
+- 本文と補助領域を並べるときは 3:1 を目安にし、間隔は 48px 空けます。
+- 画面幅 1023px 以下では 1 列にし、補助領域は本文の後に回します。
+- ページタイトル（見出し）は 1 画面に 1 つだけ置きます。
+
+## 構成
+
+| 要素 | 役割 | 余白・制約 |
+| --- | --- | --- |
+| AppHeader | サイト名・メニュー・検索。 | 高さ 64px。全幅。 |
+| Breadcrumb | 現在地と戻り道。 | 本文の先頭に 12px 下。 |
+| Container | 本文の横幅を揃える。 | `content` 720px / `wide` 1680px。 |
+| 補助領域 | 目次や補足。 | 本文の 1/4。間隔 48px。 |
+| Footer | サイトマップと著作権。 | 全幅。パネル色。 |
+
+## レイアウト
+
+- ヘッダーの直下に 48px の余白を置き、Breadcrumb を置きます。
+- 本文は Container の中で Stack を使い、見出し・本文・操作の順に並べます。
+- 2 カラムは `grid-template-columns: 3fr 1fr` で、間隔 48px です。
+- フッターは本文の後に 96px 空けて置きます。
+
+## 種類
+
+- **1 カラム**: 既定。記事や入力フォームに向きます。
+- **2 カラム**: 目次や補足を添える画面に向きます。
+- **全幅**: 一覧やダッシュボードに向きます。Container の `wide` を使います。
+
+## ライティングパターン
+
+- ページタイトルは「加盟店一覧」「登録内容の確認」のように、画面の内容をそのまま書きます。
+- 補助領域の見出しは「目次」「この画面について」のように短くします。
+- パンくずは「ホーム › 加盟店一覧 › 詳細」のように、現在地までを書きます。
+
+## プレビュー
+
+<div class="example">
+  <AppHeader
+    title="全国もちもちうどん連盟"
+    items={[{ label: "ホーム", href: "/", current: true }, { label: "プロダクトデザイン", href: "/product_design" }]}
+    searchPlaceholder="加盟店を検索"
+  />
+</div>
+
+<div class="example">
+  <Container size="wide">
+    <Breadcrumb items={[{ label: "ホーム", href: "/" }, { label: "加盟店一覧" }]} />
+    <Stack gap={48}>
+      <h1>加盟店一覧</h1>
+      <div style={{ display: "grid", gridTemplateColumns: "3fr 1fr", gap: "48px", width: "100%" }}>
+        <Stack gap={16}>
+          <span>本文が入ります。</span>
+          <span>一覧や詳細をここに置きます。</span>
+        </Stack>
+        <Stack gap={16}>
+          <span style={{ fontWeight: 700 }}>目次</span>
+          <span>補足をここに置きます。</span>
+        </Stack>
+      </div>
+    </Stack>
+  </Container>
+</div>
+
+## 実装
+
+```tsx
+import { AppHeader, Breadcrumb, Container, Stack } from "@nfmmu/udon-react";
+
+export function Page() {
+  return (
+    <>
+      <AppHeader title="全国もちもちうどん連盟" items={[{ label: "ホーム", href: "/" }]} />
+      <Container size="wide">
+        <Breadcrumb items={[{ label: "ホーム", href: "/" }, { label: "加盟店一覧" }]} />
+        <Stack gap={48}>
+          <h1>加盟店一覧</h1>
+          <div style={{ display: "grid", gridTemplateColumns: "3fr 1fr", gap: 48 }}>
+            <main>本文</main>
+            <aside>目次</aside>
+          </div>
+        </Stack>
+      </Container>
+    </>
+  );
+}
+```
+
+## 関連リンク
+
+- [モバイルレイアウト](mobile-layout)
+- [AppHeader](/product_design/components/app-header)
+- [Container](/product_design/components/container)
+
+## 参考文献
+
+- [SmartHR Design System](https://smarthr.design/)
+- [IKKYU Design Guideline](https://design.ikyu.com/)

@@ -1,0 +1,108 @@
+---
+title: 視覚的グルーピング
+description: 関連する情報をまとまりとして見せ、内容の境界を迷わず読み取れるようにするパターンです。
+topic: product_design
+index: 2
+draft: true
+---
+
+import { Card, Stack, TextField, TagItem } from "@nfmmu/udon-react";
+
+## 概要
+
+視覚的グルーピングは、関連する項目を 1 つのまとまりとして配置し、余白・見出し・面の色でその境界を示すパターンです。
+
+## 用語定義
+
+- **グループ**: 同じ話題や同じ操作に属する項目の集まりです。
+- **境界**: グループとグループの間に置く余白や罫線のことです。
+
+## 基本的な考え方
+
+- 1 グループに 1 つの見出しを付け、見出しはそのグループの名前だけを書きます。
+- グループの内側は 16px、グループとグループの間は 48px 空けます。内側より外側を広くすることで、まとまりが読み取れます。
+- 境界は罫線（`Base.Line` #E2D3BC）か、白い面と 1px の線（`Accent.Line` #C6C2BA）で表します。影は使いません。
+- 1 画面に置くグループは 3〜5 個を目安にします。増えるときは分割を検討します。
+- 色でグループを区別しないこと。色は選択や状態にだけ使います。
+
+## 構成
+
+| 要素 | 役割 | 余白・制約 |
+| --- | --- | --- |
+| グループ見出し | まとまりの名前を示す。 | 14px・太字・`Brand.Primary`。 |
+| Card | 1 つの対象を囲う白い面。 | 角丸 8px。線 1px。 |
+| TextField | 入力を受ける。 | 幅 100%。 |
+| Stack | グループ内の項目を等間隔に並べる。 | 間隔 16px。 |
+
+## レイアウト
+
+- グループ見出しの下に 8px 空けて本文を置きます。
+- グループ内の項目は Stack で 16px 間隔に並べます。
+- グループ間は 48px 空け、必要なら罫線を挟みます。
+- グループの横幅は Container の 720px に揃えます。
+
+## 種類
+
+- **カード型**: 各グループを Card で囲います。操作や入力を含む場合に向きます。
+- **区切り線型**: 罫線だけで区切ります。読み物や設定画面に向きます。
+- **見出し型**: 見出しと余白だけで区切ります。もっとも軽い形です。
+
+## ライティングパターン
+
+- 見出しは「基本情報」「公開設定」のように名詞で止めます。
+- 補足は「入力内容は公開されません」のように、結果が分かる文にします。
+- 項目名は「店名」「住所」のように短く、単位や制約は補足に回します。
+
+## プレビュー
+
+<div class="example">
+  <Stack gap={48}>
+    <Stack gap={16}>
+      <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--udon-primary)" }}>基本情報</span>
+      <Card title="店名と住所">
+        看板に表示する名前と、所在地を登録します。
+      </Card>
+      <TextField label="店名" placeholder="店名を入力してください" />
+    </Stack>
+    <Stack gap={16}>
+      <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--udon-primary)" }}>公開設定</span>
+      <Card title="公開範囲">
+        公開する範囲を選びます。あとから変更できます。
+      </Card>
+      <TagItem>公開中</TagItem>
+    </Stack>
+  </Stack>
+</div>
+
+## 実装
+
+```tsx
+import { Card, Stack, TextField } from "@nfmmu/udon-react";
+
+export function Groups() {
+  return (
+    <Stack gap={48}>
+      <Stack gap={16}>
+        <h2>基本情報</h2>
+        <Card title="店名と住所">看板に表示する名前と、所在地を登録します。</Card>
+        <TextField label="店名" placeholder="店名を入力してください" />
+      </Stack>
+      <Stack gap={16}>
+        <h2>公開設定</h2>
+        <Card title="公開範囲">公開する範囲を選びます。</Card>
+      </Stack>
+    </Stack>
+  );
+}
+```
+
+## 関連リンク
+
+- [視覚的グルーピングの参考](https://smarthr.design/)
+- [Card](/product_design/components/card)
+- [Stack](/product_design/components/stack)
+
+## 参考文献
+
+- [SmartHR Design System](https://smarthr.design/)
+- [Pepabo Design](https://pepabo.github.io/)

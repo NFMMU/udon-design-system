@@ -1,0 +1,38 @@
+---
+title: MultiSelect
+description: 複数のタグを選ぶ。
+topic: product_design
+---
+
+import { MultiSelect } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+複数のタグを選ぶ。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-multiselect--primary&viewMode=story" title="MultiSelect のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-multiselect--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<MultiSelect label="分類" values={v} options={options} onChange={setV} />
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `label` | `string` | — | ラベル。 |
+| `values` | `string[]` | 必須 | 選択中の値。 |
+| `options` | `string[]` | 必須 | 選択肢。 |
+| `onChange` | `(values: string[]) => void` | — | 変更時の処理。 |
+| `disabled` | `boolean` | — | 操作不可。 |
+| `assistiveText` | `string` | — | 補足の説明。 |

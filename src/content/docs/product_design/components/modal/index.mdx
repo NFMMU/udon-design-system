@@ -1,0 +1,39 @@
+---
+title: Modal
+description: 確認や入力の割り込み。
+topic: product_design
+---
+
+import { Modal } from "@nfmmu/udon-react";
+
+
+import { ModalDemo } from "../../../../../components/preview-data";
+
+## 説明
+
+確認や入力の割り込み。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-modal--primary&viewMode=story" title="Modal のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-modal--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<Modal open={open} title="確認" onConfirm={ok} onCancel={close} />
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `open` | `boolean` | 必須 | 開いているか。 |
+| `title` | `string` | 必須 | 見出し。 |
+| `destructive` | `boolean` | — | 取り消しの難しい操作。 |
+| `confirmLabel` | `string` | — | 確認ボタンの文言。 |
+| `cancelLabel` | `string` | — | 取消ボタンの文言。 |
+| `onConfirm` | `() => void` | — | 確認時の処理。 |
+| `onCancel` | `() => void` | — | 取消時の処理。 |

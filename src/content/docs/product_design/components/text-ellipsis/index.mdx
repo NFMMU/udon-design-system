@@ -1,0 +1,33 @@
+---
+title: TextEllipsis
+description: 長い文字列の省略表示。
+topic: product_design
+---
+
+import { TextEllipsis } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+長い文字列の省略表示。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-textellipsis--primary&viewMode=story" title="TextEllipsis のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-textellipsis--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<TextEllipsis lines={2}>{text}</TextEllipsis>
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `lines` | `1 / 2 / 3` | — | 表示する行数。 |

@@ -1,0 +1,21 @@
+---
+title: メディアクエリ
+description: 画面幅の切り替わる点。
+topic: product_design
+index: 7
+---
+
+## 画面幅
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-breakpoint-sm` | `40rem` | スマートフォン |
+| `--udon-breakpoint-md` | `63.99rem` | タブレット |
+| `--udon-breakpoint-lg` | `79.99rem` | デスクトップ |
+
+### ユースケース
+
+- 基本はモバイルから作り、`--udon-breakpoint-sm` 未満では 1 カラムにします。
+- `--udon-breakpoint-md` 以上で 2〜3 カラムに切り替えます。
+- サイドバーと目次は `--udon-breakpoint-lg` 以上で並べ、それ未満では隠すか折りたたみます。
+- 特定の端末を想定せず、幅の段階で判断してください。切り替わった先で内容が欠けないか確かめます。

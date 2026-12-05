@@ -1,0 +1,21 @@
+---
+title: 行送り
+description: 行と行の間隔。
+topic: product_design
+index: 8
+---
+
+## 本文
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-leading-tight` | `1.4` | 見出し |
+| `--udon-leading-normal` | `1.7` | 標準の本文 |
+| `--udon-leading-relaxed` | `1.9` | 読み物・長い本文 |
+
+### ユースケース
+
+- 見出しには `--udon-leading-tight` を使い、詰まって見えるようにします。
+- 標準の本文には `--udon-leading-normal` を使います。
+- 長い文章や読み物には `--udon-leading-relaxed` を使い、行を追わせやすくします。
+- 狭くしすぎると行の読み間違いが増えます。文字サイズを変えたときは行送りも確かめてください。

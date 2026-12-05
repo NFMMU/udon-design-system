@@ -1,0 +1,85 @@
+---
+title: デザイントークン
+description: 色・書体・角丸などの値を、プロダクトを越えて揃えるための共通の変数です。
+topic: product_design
+---
+
+## デザイントークンの目的
+
+- デザイナーとエンジニアが、同じ値を使うための共通の言語を提供します。
+- 開発担当者に、値の意図を言葉で伝えます。
+- スケーラブルで一貫した設計を実現します。
+- 値のハードコードを減らします。
+- インターフェースを速く設計できるようにします。
+
+## ライブラリでの使用方法
+
+### トークンを読み込む
+
+Tailwind を使わない場合も、トークンの読み込みが必要です。
+
+```ts
+import "@nfmmu/udon-react/tokens.css";
+```
+
+### CSS 変数として参照する
+
+```css
+.link {
+  color: var(--udon-primary);
+}
+
+.link:hover {
+  color: var(--udon-accent);
+}
+```
+
+### Tailwind と一緒に使う
+
+```js
+// tailwind.config.js
+import udon from "@nfmmu/udon-react/tailwind-preset";
+
+export default {
+  presets: [udon],
+  content: ["./src/**/*.{ts,tsx}", "./node_modules/@nfmmu/udon-react/dist/**/*.js"],
+};
+```
+
+```tsx
+<a className="text-udon-primary hover:text-udon-accent">
+  続きを読む
+</a>
+```
+
+Tailwind v4 の場合は、`tokens.css` の変数を `@theme` に取り込むか、そのまま CSS 変数として参照します。
+
+### コンポーネントで使う
+
+```tsx
+import { Button } from "@nfmmu/udon-react";
+
+export function Example() {
+  return (
+    <>
+      <Button variant="primary">保存する</Button>
+      <Button variant="secondary">キャンセル</Button>
+      <Button variant="ghost">閉じる</Button>
+      <Button variant="danger">削除する</Button>
+    </>
+  );
+}
+```
+
+`variant` は `primary` / `secondary` / `ghost` / `danger`、`size` は `sm` / `md` です。
+
+## 参考文献
+
+- [Lightning Design System](https://www.lightningdesignsystem.com/)
+- [Adobe Spectrum](https://spectrum.adobe.com/)
+
+## プレビュー
+
+Penpot で、トークンの定義と使用例を確認できます。
+
+[Penpot でプレビューを開く](https://penpot.udonya.moe/?screen=viewer&file-id=b002dbbf-7141-810f-8009-0099671a6e23&page-id=b002dbbf-7141-810f-8009-0099671a6e24&section=interactions&index=0&zoom=fit&share-id=b46e4f4c-d177-4178-9c00-0b960a55ddd5)

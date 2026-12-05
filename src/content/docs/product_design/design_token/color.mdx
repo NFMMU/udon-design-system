@@ -1,0 +1,142 @@
+---
+title: 色
+description: ベース70%・ブランド25%・アクセント5%で構成する色。
+topic: product_design
+index: 1
+---
+
+## 背景
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-bg` | `#FFFFFF` | 画面の背景 |
+| `--udon-panel` | `#E5E1DA` | 面・区切り・ホバー |
+
+### ユースケース
+
+- 画面全体の背景には `--udon-bg` を使います。
+- カードや一覧の面を分けるときは `--udon-panel` を使います。
+- ホバー時に背景を変えるときも `--udon-panel` を使います。
+
+## 文字
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-text` | `#3A2A1C` | 本文 |
+| `--udon-muted` | `#6B5744` | 補助・説明 |
+
+### ユースケース
+
+- 本文には `--udon-text` を使います。
+- 補足や注記には `--udon-muted` を使います。
+- 本文の代わりに `--udon-muted` を使わないでください。読みやすさのためです。
+
+## 線
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-line` | `#E2D3BC` | 通常の罫線 |
+| `--udon-line-strong` | `#C6C2BA` | 濃い罫線・区切り |
+
+### ユースケース
+
+- 表や区切りには `--udon-line` を使います。
+- 強調したい区切りには `--udon-line-strong` を使います。
+
+## ブランド
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-primary` | `#99661A` | リンク・主要な操作・現在地 |
+| `--udon-secondary` | `#E9D0A6` | 淡色・現在地の背景 |
+
+### ユースケース
+
+- リンクや主要なボタンには `--udon-primary` を使います。
+- 現在の状態を示す背景には `--udon-secondary` を使います。
+- 背景や本文に `--udon-primary` を使わないでください。ブランドの割合は25%を目安にします。
+
+## アクセント
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-accent` | `#C8452D` | 注意・エラー・フォーカスの輪 |
+
+### ユースケース
+
+- エラーや注意の表示に使います。
+- フォーカスの輪にも使います。
+- 多用しないでください。目立たせたい箇所だけに使い、割合は5%を目安にします。
+
+## 状態
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-success` | `#2F6B45` | 確認・完了 |
+| `--udon-info` | `#2F5F7A` | 情報・案内 |
+
+### ユースケース
+
+- 完了や確認の通知には `--udon-success` を使います。
+- 案内や注意書きには `--udon-info` を使います。
+- 色だけで状態を伝えず、文言も添えてください。
+
+## プレビュー
+
+<div class="ds-swatches">
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-bg)"></span>
+    <span class="ds-swatch-name">背景</span>
+    <span class="ds-swatch-value"><code>{"--udon-bg"}</code> · #FFFFFF</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-panel)"></span>
+    <span class="ds-swatch-name">面</span>
+    <span class="ds-swatch-value"><code>{"--udon-panel"}</code> · #E5E1DA</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-line)"></span>
+    <span class="ds-swatch-name">罫線</span>
+    <span class="ds-swatch-value"><code>{"--udon-line"}</code> · #E2D3BC</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-line-strong)"></span>
+    <span class="ds-swatch-name">濃い罫線</span>
+    <span class="ds-swatch-value"><code>{"--udon-line-strong"}</code> · #C6C2BA</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-text)"></span>
+    <span class="ds-swatch-name">本文</span>
+    <span class="ds-swatch-value"><code>{"--udon-text"}</code> · #3A2A1C</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-muted)"></span>
+    <span class="ds-swatch-name">補助</span>
+    <span class="ds-swatch-value"><code>{"--udon-muted"}</code> · #6B5744</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-primary)"></span>
+    <span class="ds-swatch-name">プライマリー</span>
+    <span class="ds-swatch-value"><code>{"--udon-primary"}</code> · #99661A</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-secondary)"></span>
+    <span class="ds-swatch-name">セカンダリー</span>
+    <span class="ds-swatch-value"><code>{"--udon-secondary"}</code> · #E9D0A6</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-accent)"></span>
+    <span class="ds-swatch-name">アクセント</span>
+    <span class="ds-swatch-value"><code>{"--udon-accent"}</code> · #C8452D</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-success)"></span>
+    <span class="ds-swatch-name">確認</span>
+    <span class="ds-swatch-value"><code>{"--udon-success"}</code> · #2F6B45</span>
+  </div>
+  <div class="ds-swatch">
+    <span class="ds-swatch-chip" style="background-color: var(--udon-info)"></span>
+    <span class="ds-swatch-name">情報</span>
+    <span class="ds-swatch-value"><code>{"--udon-info"}</code> · #2F5F7A</span>
+  </div>
+</div>

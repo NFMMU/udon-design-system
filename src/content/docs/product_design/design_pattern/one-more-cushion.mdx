@@ -1,0 +1,112 @@
+---
+title: ワンクッションが必要な操作
+description: 取り返しのつかない操作の前に、確認・説明・取り消しの機会を置くためのパターンです。
+topic: product_design
+index: 6
+draft: true
+---
+
+import { Button, Card, ListItem } from "@nfmmu/udon-react";
+import { DestructiveDemo } from "../../../../components/preview-data";
+
+## 概要
+
+ワンクッションが必要な操作は、削除や公開など取り返しのつかない操作を実行する前に、確認の画面・影響の説明・取り消しの機会を挟むパターンです。
+
+## 用語定義
+
+- **取り返しがつかない操作**: 実行後に元の状態へ戻せない操作です。削除、公開、一括更新などが該当します。
+- **ワンクッション**: 実行する前に置く、確認や説明の 1 ステップです。
+
+## 基本的な考え方
+
+- 取り返しがつかない操作には、必ず確認を挟みます。`Button` の `danger` を主操作にします。
+- 確認では、何を・どの範囲で・実行後にどうなるかを書きます。「この作品を削除します。この操作は取り消せません。」
+- 主操作の文言は「削除する」のように動作をそのまま書き、「OK」や「はい」にしないこと。
+- 取消は主操作より左に置き、既定のフォーカスを取消に合わせます。
+- 実行後は Snackbar で通知し、可能なら「元に戻す」を添えます。
+- 1 画面に複数の破壊的操作を並べないこと。どうしても必要なら、対象を 1 つに絞ります。
+
+## 構成
+
+| 要素 | 役割 | 余白・制約 |
+| --- | --- | --- |
+| 対象 | 削除や公開の対象を示す。 | Card または ListItem。 |
+| 主操作 | 実行の入口。 | `Button` の `danger`。 |
+| 確認 | 結果と範囲を説明する。 | 幅 360px のモーダル。 |
+| 通知 | 実行後の結果と取り消し。 | Snackbar。画面下から 24px。 |
+
+## レイアウト
+
+- 対象の詳細画面の下部に、主操作を右下に置きます。
+- 確認のモーダルは画面中央に置き、本文の後に操作を右下へ並べます。
+- 実行後の Snackbar は画面下中央に置き、他の通知と重ならないようにします。
+- モバイルでは確認をボトムシートにし、主操作を上に、取消を下に並べます。
+
+## 種類
+
+- **確認ダイアログ**: 結果だけを見せて確認します。もっとも軽い形です。
+- **入力を伴う確認**: 削除の理由や、公開範囲の再確認を挟みます。
+- **取り消し（Undo）**: 実行後に Snackbar から戻します。通知は 5 秒以上表示します。
+- **ゴミ箱**: 一度削除し、一定期間後に完全に消します。復元できる期間を明記します。
+
+## ライティングパターン
+
+- 確認の本文は「この作品を削除します。この操作は取り消せません。」のように、対象と結果を 1 文ずつにします。
+- 主操作は「削除する」「公開する」、取消は「キャンセル」にします。
+- 実行後は「削除しました」、取り消しは「元に戻す」にします。
+- 復元できる期間があるときは「30 日間はゴミ箱から復元できます」と書きます。
+
+## プレビュー
+
+<div class="example">
+  <DestructiveDemo client:load />
+</div>
+
+<div class="example">
+  <Card title="作品の詳細">
+    削除すると、作品ページと公開中のファイルが利用できなくなります。
+  </Card>
+  <Button variant="danger">削除する</Button>
+</div>
+
+## 実装
+
+```tsx
+import { Button, Modal, Snackbar } from "@nfmmu/udon-react";
+
+export function DeleteAction() {
+  return (
+    <>
+      <Button variant="danger" onClick={() => setOpen(true)}>
+        削除する
+      </Button>
+      <Modal
+        open={open}
+        title="削除の確認"
+        destructive
+        confirmLabel="削除する"
+        cancelLabel="キャンセル"
+        onConfirm={remove}
+        onCancel={close}
+      >
+        この作品を削除します。この操作は取り消せません。
+      </Modal>
+      <Snackbar action={<button type="button">元に戻す</button>}>削除しました</Snackbar>
+    </>
+  );
+}
+```
+
+## 関連リンク
+
+- [モーダルなUI](modal-ui)
+- [フィードバック](feedback)
+- [Button](/product_design/components/button)
+- [Modal](/product_design/components/modal)
+- [Snackbar](/product_design/components/snackbar)
+
+## 参考文献
+
+- [SmartHR Design System — ワンクッションが必要な操作](https://smarthr.design/)
+- [Wantedly Design System](https://design.wantedly.com/)

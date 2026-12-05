@@ -1,0 +1,38 @@
+---
+title: TextField
+description: 1行のテキスト入力。
+topic: product_design
+---
+
+import { TextField } from "@nfmmu/udon-react";
+
+
+
+
+## 説明
+
+1行のテキスト入力。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-textfield--primary&viewMode=story" title="TextField のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-textfield--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+<TextField label="タイトル" value={v} onChange={setV} />
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `label` | `string` | — | ラベル。 |
+| `assistiveText` | `string` | — | 補足の説明。 |
+| `invalid` | `boolean` | — | エラー状態。 |
+| `invalidText` | `string` | — | エラーの文言。 |
+| `showCount` | `boolean` | — | 文字数を表示する。 |
+| `maxLength` | `number` | — | 最大文字数。 |

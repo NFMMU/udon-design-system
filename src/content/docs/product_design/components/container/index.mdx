@@ -1,0 +1,47 @@
+---
+title: Container
+description: 本文の横幅を 720 / 1680px に揃える箱。
+topic: product_design
+---
+
+import { Container, Stack } from "@nfmmu/udon-react";
+
+## 説明
+
+本文の横幅を 720px（`content`）または 1680px（`wide`）に揃える箱。左右の余白は画面幅に応じて 24 / 48px になる。
+
+## プレビュー
+
+<div class="example">
+  <Container>
+    <Stack gap={16}>
+      <span style={{ fontWeight: 700 }}>content（720px）</span>
+      <span>本文の幅を読みやすい長さに保ちます。</span>
+    </Stack>
+  </Container>
+</div>
+
+## 使い方
+
+```tsx
+<Container size="content">
+  <h1>加盟店一覧</h1>
+</Container>
+
+<Container size="wide" as="main">
+  <List />
+</Container>
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `size` | `"content" / "wide"` | "content" | 横幅の上限。720px / 1680px。 |
+| `as` | `ElementType` | "div" | 描画する要素。 |
+| `—` | `HTMLAttributes<HTMLDivElement>` | — | className・id など。 |
+
+## 注意
+
+- 左右の余白は `px-6`（24px）と `md:px-12`（48px）で、画面幅 767px 以上で広がる。
+- 中央揃えは `mx-auto` で行う。背景色や罫線は必要に応じて className で足す。

@@ -1,0 +1,41 @@
+---
+title: AppHeader
+description: サイト名・メインメニュー・検索を 1 行に収める共通ヘッダー。
+topic: product_design
+index: 1
+---
+
+## 説明
+
+サイト名・メインメニュー・検索を 1 行に収める共通ヘッダー。画面幅 767px 以下ではメニューを折りたたみ、検索欄は 639px 以下で隠れる。
+
+## プレビュー
+
+<div class="ds-preview">
+  <iframe class="ds-preview-frame" src="https://nfmmu.github.io/udon-react/iframe.html?id=components-appheader--primary&viewMode=story" title="AppHeader のプレビュー" loading="lazy" />
+  <a class="ds-preview-button" href="https://nfmmu.github.io/udon-react/?path=/story/components-appheader--primary&panel=controls" target="_blank" rel="noopener">Storybook で試す</a>
+</div>
+
+## 使い方
+
+```tsx
+import { AppHeader } from "@nfmmu/udon-react";
+
+<AppHeader
+  title="全国もちもちうどん連盟"
+  items={[{ label: "ホーム", href: "/", current: true }]}
+  searchPlaceholder="加盟店を検索"
+  onSearch={(value) => console.log(value)}
+/>
+```
+
+## Props
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `title` | `string` | 必須 | サイト名。 |
+| `href` | `string` | `"/"` | サイト名のリンク先。 |
+| `items` | `{ label: string; href: string; current?: boolean }[]` | — | メインメニューの項目。 |
+| `searchPlaceholder` | `string` | — | 検索欄のヒント。検索欄を出すかどうかの判定にも使う。 |
+| `onSearch` | `(value: string) => void` | — | 検索の送信時に呼ばれる。 |
+| `actions` | `ReactNode` | — | 検索欄の右に置く操作。 |

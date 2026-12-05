@@ -1,0 +1,37 @@
+---
+title: タイポグラフィ
+description: 見出し・本文・等幅の3書体と、文字サイズの段階。
+topic: product_design
+index: 2
+---
+
+## 書体
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--udon-font-heading` | `"Zen Kaku Gothic New", "Hiragino Sans", sans-serif` / 700 | 見出し |
+| `--udon-font-body` | `"Noto Sans JP", "Hiragino Sans", sans-serif` / 400 | 本文 |
+| `--udon-font-mono` | `"M PLUS 1 Code", ui-monospace, monospace` / 400 | 数値・コード |
+
+### ユースケース
+
+- 見出しには `--udon-font-heading` を使います。
+- 本文には `--udon-font-body` を使います。
+- 数値やコードには `--udon-font-mono` を使います。
+- 見出しに丸ゴシックを使わないでください。「AI感」が出るためです。
+
+## 文字サイズ
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `Display1` | `96px` | 表紙の大きな文字 |
+| `Display2` | `88px` | 表紙の補助 |
+| `H1` | `44px` | ページの見出し |
+| `Caption` | `16px` | 補足・注記 |
+
+### ユースケース
+
+- 表紙の大きな文字には `Display1` を使います。
+- ページの見出しには `H1` を使います。
+- 補足や注記には `Caption` を使います。
+- 本文の標準は 16px を基準にします。これより小さくしないでください。
