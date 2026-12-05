@@ -16,12 +16,14 @@ interface Props {
 
 const { node, currentId } = Astro.props;
 const hasChildren = node.children.length > 0;
+// 閲覧中のページに至る枝だけを開く。それ以外は既定で閉じたまま。
+const open = currentId.startsWith(`${node.id}/`);
 ---
 
 <li>
 	{
 		hasChildren ? (
-			<details class="ds-sidebar-node" open>
+			<details class="ds-sidebar-node" open={open}>
 				<summary>
 					<a
 						href={node.href}
